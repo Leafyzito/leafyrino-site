@@ -2,3 +2,6 @@ name = "leafyrino-site"
 compatibility_date = "2026-01-23"
 compatibility_flags = ["nodejs_compat"]
 main = ".open-next/worker.js"
+
+[assets]
+directory = ".open-next/cf-static"
