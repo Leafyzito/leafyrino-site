@@ -1,0 +1,20 @@
+{
+    "features": [{
+            "text": "Personalização da cor da aba para cada chat"
+        },
+        {
+            "text": "Mostra badges do ",
+            "link": {
+                "text": "FolhinhaBot",
+                "url": "https://folhinhabot.com/"
+            }
+        },
+        {
+            "text": "Mostra badges do ",
+            "link": {
+                "text": "Homies",
+                "url": "https://chatterinohomies.com/"
+            }
+        }
+    ]
+}

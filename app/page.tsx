@@ -1,0 +1,180 @@
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
+
+type Feature = {
+  text: string;
+  link?: {
+    text: string;
+    url: string;
+  };
+  suffix?: string;
+};
+
+type FeaturesData = {
+  features: Feature[];
+};
+
+const translations = {
+  en: {
+    title: 'Unique Features',
+    lastUpdated: 'Last updated:'
+  },
+  pt: {
+    title: 'Features Únicas',
+    lastUpdated: 'Última atualização:'
+  }
+};
+
+export default function Home() {
+  const [currentLang, setCurrentLang] = useState<'en' | 'pt'>('en');
+  const [features, setFeatures] = useState<Feature[]>([]);
+  const [lastUpdatedDate, setLastUpdatedDate] = useState<Date | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const loadFeatures = useCallback(async (lang: 'en' | 'pt') => {
+    try {
+      const filename = lang === 'pt' ? '/features-pt.json' : '/features.json';
+      const response = await fetch(filename);
+      const data: FeaturesData = await response.json();
+      setFeatures(data.features);
+      setIsLoading(false);
+    } catch (error) {
+      console.error('Error loading features:', error);
+      setIsLoading(false);
+    }
+  }, []);
+
+  const fetchLastUpdated = useCallback(async () => {
+    try {
+      const response = await fetch('/api/last-updated');
+      if (!response.ok) {
+        throw new Error('Failed to fetch last updated date');
+      }
+      
+      const data = await response.json();
+      if (data.error) {
+        throw new Error(data.error);
+      }
+      
+      setLastUpdatedDate(new Date(data.date));
+    } catch (error) {
+      console.error('Error fetching last updated date:', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadFeatures(currentLang);
+  }, [currentLang, loadFeatures]);
+
+  useEffect(() => {
+    fetchLastUpdated();
+  }, [fetchLastUpdated]);
+
+  function formatLastUpdated(lang: 'en' | 'pt'): string {
+    if (!lastUpdatedDate) {
+      return '';
+    }
+    
+    const dateFormatter = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+    
+    const formattedDate = dateFormatter.format(lastUpdatedDate);
+    return `${translations[lang].lastUpdated} ${formattedDate}`;
+  }
+
+  return (
+    <div className="font-sans bg-linear-to-br from-black to-gray-900 bg-fixed text-gray-300 leading-relaxed min-h-screen flex items-center justify-center p-5 relative">
+      {/* Background overlay */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-blue-500/5"></div>
+      
+      <div className="max-w-3xl w-full text-center relative z-10 animate-fade-in">
+        {/* Language Toggle Button */}
+        <div className="absolute top-0 right-0 sm:top-4 sm:right-4 z-20">
+          <div className="flex bg-white/5 border border-white/10 rounded-lg overflow-hidden">
+            <button
+              onClick={() => setCurrentLang('en')}
+              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                currentLang === 'en'
+                  ? 'bg-blue-600 text-white hover:bg-blue-700'
+                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              ENG
+            </button>
+            <button
+              onClick={() => setCurrentLang('pt')}
+              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                currentLang === 'pt'
+                  ? 'bg-blue-600 text-white hover:bg-blue-700'
+                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              PT
+            </button>
+          </div>
+        </div>
+        
+        <h1 className="text-5xl sm:text-6xl font-bold mb-8 tracking-tight transition-all duration-300 bg-linear-to-r from-emerald-300 via-green-400 to-emerald-300 bg-200 bg-clip-text text-transparent animate-gradient-move hover:drop-shadow-lg pb-2">
+          Leafyrino
+        </h1>
+        
+        <div className="mb-12">
+          <a
+            href="https://github.com/leafyzito/leafyrino/releases"
+            className="group inline-block text-lg sm:text-xl px-8 sm:px-10 py-3.5 sm:py-4 font-semibold text-white no-underline rounded-xl transition-all duration-300 relative overflow-hidden bg-linear-to-br from-blue-600 to-blue-700 shadow-lg shadow-blue-500/30 border border-white/5 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40 hover:border-white/10 active:translate-y-0 before:content-[''] before:absolute before:inset-0 before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent before:-left-full before:transition-[left] before:duration-500 before:ease-in-out group-hover:before:left-full"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download
+          </a>
+          <div className="mt-4 text-sm text-gray-400 opacity-75 min-h-5">
+            {lastUpdatedDate ? formatLastUpdated(currentLang) : '\u00A0'}
+          </div>
+        </div>
+
+        <div className="text-left max-w-2xl mx-auto">
+          <h2 className="text-2xl font-semibold text-white mb-6 text-center opacity-95">
+            {translations[currentLang].title}
+          </h2>
+          {isLoading ? (
+            <ul className="list-none p-0">
+              <li className="text-base sm:text-lg text-gray-300 py-5 px-6 mb-3 bg-white/5 border border-white/5 rounded-lg">
+                Loading...
+              </li>
+            </ul>
+          ) : (
+            <ul className="list-none p-0">
+              {features.map((feature, index) => (
+                <li
+                  key={index}
+                  className="text-base sm:text-lg text-gray-300 py-5 px-6 mb-3 bg-white/5 border border-white/5 rounded-lg transition-all duration-300 backdrop-blur-sm hover:bg-white/10 hover:border-blue-400/20 hover:translate-x-1 hover:shadow-lg last:mb-0"
+                >
+                  {feature.link ? (
+                    <>
+                      {feature.text}{' '}
+                      <a
+                        href={feature.link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-400 no-underline font-medium transition-all duration-200 relative after:content-[''] after:absolute after:-bottom-0.5 after:left-0 after:w-0 after:h-0.5 after:rounded-sm after:transition-all after:duration-300 after:bg-linear-to-r after:from-blue-400 after:to-blue-300 hover:text-blue-300 hover:after:w-full"
+                      >
+                        {feature.link.text}
+                      </a>
+                      {feature.suffix && ` ${feature.suffix}`}
+                    </>
+                  ) : (
+                    feature.text
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
