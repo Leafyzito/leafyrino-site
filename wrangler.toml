@@ -4,4 +4,4 @@ compatibility_flags = ["nodejs_compat"]
 main = ".open-next/worker.js"
 
 [assets]
-directory = ".next/static"
+directory = ".open-next/assets"
