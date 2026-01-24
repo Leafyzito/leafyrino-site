@@ -1,2 +1,3 @@
 name = "leafyrino-site"
 compatibility_date = "2026-01-23"
+main = ".open-next/worker.js"
