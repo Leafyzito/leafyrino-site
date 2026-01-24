@@ -2,6 +2,14 @@
 
 import { useState, useEffect, useCallback } from 'react';
 
+declare global {
+  interface Window {
+    umami?: {
+      track: (eventName: string, eventData?: Record<string, any>) => void;
+    };
+  }
+}
+
 type Feature = {
   text: string;
   link?: {
@@ -71,6 +79,22 @@ export default function Home() {
     fetchLastUpdated();
   }, [fetchLastUpdated]);
 
+  // Helper function to track events with retry logic
+  const trackEvent = useCallback((eventName: string) => {
+    let attempts = 0;
+    const maxAttempts = 10; // Try for up to 1 second
+    
+    const attemptTrack = () => {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(eventName);
+      } else if (attempts < maxAttempts) {
+        attempts++;
+        setTimeout(attemptTrack, 100);
+      }
+    };
+    attemptTrack();
+  }, []);
+
   function formatLastUpdated(lang: 'en' | 'pt'): string {
     if (!lastUpdatedDate) {
       return '';
@@ -128,6 +152,9 @@ export default function Home() {
             className="group inline-block text-lg sm:text-xl px-8 sm:px-10 py-3.5 sm:py-4 font-semibold text-white no-underline rounded-xl transition-all duration-300 relative overflow-hidden bg-linear-to-br from-blue-600 to-blue-700 shadow-lg shadow-blue-500/30 border border-white/5 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40 hover:border-white/10 active:translate-y-0 before:content-[''] before:absolute before:inset-0 before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent before:-left-full before:transition-[left] before:duration-500 before:ease-in-out group-hover:before:left-full"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => {
+              trackEvent('download-button-click');
+            }}
           >
             Download
           </a>
@@ -161,6 +188,15 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-400 no-underline font-medium transition-all duration-200 relative after:content-[''] after:absolute after:-bottom-0.5 after:left-0 after:w-0 after:h-0.5 after:rounded-sm after:transition-all after:duration-300 after:bg-linear-to-r after:from-blue-400 after:to-blue-300 hover:text-blue-300 hover:after:w-full"
+                        onClick={() => {
+                          const linkText = feature.link?.text.toLowerCase() || '';
+                          const linkUrl = feature.link?.url.toLowerCase() || '';
+                          if (linkText.includes('homies') || linkUrl.includes('homies')) {
+                            trackEvent('homies-link-click');
+                          } else if (linkText.includes('folhinhabot') || linkUrl.includes('folhinhabot')) {
+                            trackEvent('folhinhabot-link-click');
+                          }
+                        }}
                       >
                         {feature.link.text}
                       </a>
