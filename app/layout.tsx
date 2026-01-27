@@ -15,7 +15,27 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Leafyrino",
-  description: "Leafyrino - Unique Features",
+  icons: {
+    icon: "/leafyrino-logo.png",
+    shortcut: "/leafyrino-logo.png",
+    apple: "/leafyrino-logo.png",
+  },
+  openGraph: {
+    title: "Leafyrino",
+    images: [
+      {
+        url: "/leafyrino-logo.png",
+        width: 1200,
+        height: 1200,
+        alt: "Leafyrino Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Leafyrino",
+    images: ["/leafyrino-logo.png"],
+  },
 };
 
 export default function RootLayout({

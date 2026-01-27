@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 
 declare global {
   interface Window {
@@ -25,49 +26,49 @@ type FeaturesData = {
 
 const translations = {
   en: {
-    title: 'Unique Features',
-    lastUpdated: 'Last updated:'
+    title: "Unique Features",
+    lastUpdated: "Last updated:",
   },
   pt: {
-    title: 'Features Únicas',
-    lastUpdated: 'Última atualização:'
-  }
+    title: "Features Únicas",
+    lastUpdated: "Última atualização:",
+  },
 };
 
 export default function Home() {
-  const [currentLang, setCurrentLang] = useState<'en' | 'pt'>('en');
+  const [currentLang, setCurrentLang] = useState<"en" | "pt">("en");
   const [features, setFeatures] = useState<Feature[]>([]);
   const [lastUpdatedDate, setLastUpdatedDate] = useState<Date | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const loadFeatures = useCallback(async (lang: 'en' | 'pt') => {
+  const loadFeatures = useCallback(async (lang: "en" | "pt") => {
     try {
-      const filename = lang === 'pt' ? '/features-pt.json' : '/features.json';
+      const filename = lang === "pt" ? "/features-pt.json" : "/features.json";
       const response = await fetch(filename);
       const data: FeaturesData = await response.json();
       setFeatures(data.features);
       setIsLoading(false);
     } catch (error) {
-      console.error('Error loading features:', error);
+      console.error("Error loading features:", error);
       setIsLoading(false);
     }
   }, []);
 
   const fetchLastUpdated = useCallback(async () => {
     try {
-      const response = await fetch('/api/last-updated');
+      const response = await fetch("/api/last-updated");
       if (!response.ok) {
-        throw new Error('Failed to fetch last updated date');
+        throw new Error("Failed to fetch last updated date");
       }
-      
+
       const data = await response.json();
       if (data.error) {
         throw new Error(data.error);
       }
-      
+
       setLastUpdatedDate(new Date(data.date));
     } catch (error) {
-      console.error('Error fetching last updated date:', error);
+      console.error("Error fetching last updated date:", error);
     }
   }, []);
 
@@ -83,9 +84,9 @@ export default function Home() {
   const trackEvent = useCallback((eventName: string) => {
     let attempts = 0;
     const maxAttempts = 10; // Try for up to 1 second
-    
+
     const attemptTrack = () => {
-      if (window.umami && typeof window.umami.track === 'function') {
+      if (window.umami && typeof window.umami.track === "function") {
         window.umami.track(eventName);
       } else if (attempts < maxAttempts) {
         attempts++;
@@ -95,17 +96,20 @@ export default function Home() {
     attemptTrack();
   }, []);
 
-  function formatLastUpdated(lang: 'en' | 'pt'): string {
+  function formatLastUpdated(lang: "en" | "pt"): string {
     if (!lastUpdatedDate) {
-      return '';
+      return "";
     }
-    
-    const dateFormatter = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-    
+
+    const dateFormatter = new Intl.DateTimeFormat(
+      lang === "pt" ? "pt-BR" : "en-US",
+      {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      },
+    );
+
     const formattedDate = dateFormatter.format(lastUpdatedDate);
     return `${translations[lang].lastUpdated} ${formattedDate}`;
   }
@@ -114,38 +118,45 @@ export default function Home() {
     <div className="font-sans bg-linear-to-br from-black to-gray-900 bg-fixed text-gray-300 leading-relaxed min-h-screen flex items-center justify-center p-5 relative">
       {/* Background overlay */}
       <div className="fixed inset-0 pointer-events-none z-0 bg-blue-500/5"></div>
-      
+
       <div className="max-w-3xl w-full text-center relative z-10 animate-fade-in">
         {/* Language Toggle Button */}
         <div className="absolute top-0 right-0 sm:top-4 sm:right-4 z-20">
           <div className="flex bg-white/5 border border-white/10 rounded-lg overflow-hidden">
             <button
-              onClick={() => setCurrentLang('en')}
+              onClick={() => setCurrentLang("en")}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                currentLang === 'en'
-                  ? 'bg-blue-600 text-white hover:bg-blue-700'
-                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+                currentLang === "en"
+                  ? "bg-blue-600 text-white hover:bg-blue-700"
+                  : "text-gray-300 hover:text-white hover:bg-white/10"
               }`}
             >
               ENG
             </button>
             <button
-              onClick={() => setCurrentLang('pt')}
+              onClick={() => setCurrentLang("pt")}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                currentLang === 'pt'
-                  ? 'bg-blue-600 text-white hover:bg-blue-700'
-                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+                currentLang === "pt"
+                  ? "bg-blue-600 text-white hover:bg-blue-700"
+                  : "text-gray-300 hover:text-white hover:bg-white/10"
               }`}
             >
               PT
             </button>
           </div>
         </div>
-        
-        <h1 className="text-5xl sm:text-6xl font-bold mb-8 tracking-tight transition-all duration-300 bg-linear-to-r from-emerald-300 via-green-400 to-emerald-300 bg-200 bg-clip-text text-transparent animate-gradient-move hover:drop-shadow-lg pb-2">
+
+        <h1 className="text-5xl sm:text-6xl font-bold mb-8 tracking-tight transition-all duration-300 bg-linear-to-r from-emerald-300 via-green-400 to-emerald-300 bg-200 bg-clip-text text-transparent animate-gradient-move hover:drop-shadow-lg pb-2 flex items-center justify-center gap-4">
+          <Image
+            src="/leafyrino-logo.png"
+            alt="Leafyrino Logo"
+            width={60}
+            height={60}
+            className="w-12 h-12 sm:w-16 sm:h-16"
+          />
           Leafyrino
         </h1>
-        
+
         <div className="mb-12">
           <a
             href="https://github.com/leafyzito/leafyrino/releases"
@@ -153,13 +164,13 @@ export default function Home() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
-              trackEvent('download-button-click');
+              trackEvent("download-button-click");
             }}
           >
             Download
           </a>
           <div className="mt-4 text-sm text-gray-400 opacity-75 min-h-5">
-            {lastUpdatedDate ? formatLastUpdated(currentLang) : '\u00A0'}
+            {lastUpdatedDate ? formatLastUpdated(currentLang) : "\u00A0"}
           </div>
         </div>
 
@@ -182,19 +193,26 @@ export default function Home() {
                 >
                   {feature.link ? (
                     <>
-                      {feature.text}{' '}
+                      {feature.text}{" "}
                       <a
                         href={feature.link.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-400 no-underline font-medium transition-all duration-200 relative after:content-[''] after:absolute after:-bottom-0.5 after:left-0 after:w-0 after:h-0.5 after:rounded-sm after:transition-all after:duration-300 after:bg-linear-to-r after:from-blue-400 after:to-blue-300 hover:text-blue-300 hover:after:w-full"
                         onClick={() => {
-                          const linkText = feature.link?.text.toLowerCase() || '';
-                          const linkUrl = feature.link?.url.toLowerCase() || '';
-                          if (linkText.includes('homies') || linkUrl.includes('homies')) {
-                            trackEvent('homies-link-click');
-                          } else if (linkText.includes('folhinhabot') || linkUrl.includes('folhinhabot')) {
-                            trackEvent('folhinhabot-link-click');
+                          const linkText =
+                            feature.link?.text.toLowerCase() || "";
+                          const linkUrl = feature.link?.url.toLowerCase() || "";
+                          if (
+                            linkText.includes("homies") ||
+                            linkUrl.includes("homies")
+                          ) {
+                            trackEvent("homies-link-click");
+                          } else if (
+                            linkText.includes("folhinhabot") ||
+                            linkUrl.includes("folhinhabot")
+                          ) {
+                            trackEvent("folhinhabot-link-click");
                           }
                         }}
                       >
