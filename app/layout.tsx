@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
+import leafyrinoLogo from "@/public/leafyrino-logo.png";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -13,25 +15,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafyrino.leafyzito.dev";
+const baseUrl =
+  process.env.HOMEPAGE_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://leafyrino.leafyzito.dev");
+
+// Construct absolute URL for the image
+const imageUrl = `${baseUrl.replace(/\/$/, "")}/leafyrino-logo.png`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(baseUrl),
   title: "Leafyrino",
   description: "Leafyrino - Unique features and capabilities",
-  icons: {
-    icon: "/leafyrino-logo.png",
-    shortcut: "/leafyrino-logo.png",
-    apple: "/leafyrino-logo.png",
-  },
   openGraph: {
     type: "website",
     title: "Leafyrino",
     description: "Leafyrino - Unique features and capabilities",
-    url: siteUrl,
+    url: baseUrl,
     images: [
       {
-        url: "/leafyrino-logo.png",
+        url: imageUrl,
         width: 1200,
         height: 1200,
         alt: "Leafyrino Logo",
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Leafyrino",
     description: "Leafyrino - Unique features and capabilities",
-    images: ["/leafyrino-logo.png"],
+    images: [imageUrl],
   },
 };
 
@@ -53,6 +58,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href={leafyrinoLogo.src} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
