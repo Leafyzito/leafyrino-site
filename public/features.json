@@ -1,8 +1,8 @@
 {
   "features": [{
       "text": {
-        "en": "Option to display placeholder message for messages from blocked users",
-        "pt": "Opção para exibir mensagem de placeholder para mensagens de usuários bloqueados"
+        "en": "Option to display placeholder for messages from blocked users",
+        "pt": "Opção para exibir placeholder para mensagens de usuários bloqueados"
       },
       "tooltip": {
         "en": "Settings > Ignores > Users > Placeholder option on the dropdown",
