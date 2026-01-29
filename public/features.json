@@ -1,22 +1,43 @@
 {
-    "features": [{
-            "text": "Tab color customization for each chat"
-        },
-        {
-            "text": "Show",
-            "link": {
-                "text": "FolhinhaBot",
-                "url": "https://folhinhabot.com/"
-            },
-            "suffix": "badges"
-        },
-        {
-            "text": "Show",
-            "link": {
-                "text": "Homies",
-                "url": "https://chatterinohomies.com/"
-            },
-            "suffix": "badges"
-        }
-    ]
+  "features": [{
+      "text": {
+        "en": "Option to display placeholder message for messages from blocked users",
+        "pt": "Opção para exibir mensagem de placeholder para mensagens de usuários bloqueados"
+      },
+      "tooltip": {
+        "en": "Settings > Ignores > Users > Placeholder option on the dropdown",
+        "pt": "Settings > Ignores > Users > Opção de placeholder no dropdown"
+      }
+    },
+    {
+      "text": {
+        "en": "Tab color customization for each chat",
+        "pt": "Personalização da cor da aba para cada chat"
+      },
+      "tooltip": {
+        "en": "Right-click the chat tab and you'll find it there",
+        "pt": "Clique com o botão direito na aba do chat e você encontra lá"
+      }
+    },
+    {
+      "text": {
+        "en": "Show {link} badges",
+        "pt": "Mostra badges do {link}"
+      },
+      "link": {
+        "text": "FolhinhaBot",
+        "url": "https://folhinhabot.com/"
+      }
+    },
+    {
+      "text": {
+        "en": "Show {link} badges",
+        "pt": "Mostra badges do {link}"
+      },
+      "link": {
+        "text": "Homies",
+        "url": "https://chatterinohomies.com/"
+      }
+    }
+  ]
 }

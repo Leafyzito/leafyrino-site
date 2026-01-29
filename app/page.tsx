@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Fragment } from "react";
 import Image from "next/image";
 
 declare global {
@@ -12,12 +12,18 @@ declare global {
 }
 
 type Feature = {
-  text: string;
+  text: {
+    en: string;
+    pt: string;
+  };
+  tooltip?: Partial<{
+    en: string;
+    pt: string;
+  }>;
   link?: {
     text: string;
     url: string;
   };
-  suffix?: string;
 };
 
 type FeaturesData = {
@@ -41,10 +47,9 @@ export default function Home() {
   const [lastUpdatedDate, setLastUpdatedDate] = useState<Date | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const loadFeatures = useCallback(async (lang: "en" | "pt") => {
+  const loadFeatures = useCallback(async (_lang: "en" | "pt") => {
     try {
-      const filename = lang === "pt" ? "/features-pt.json" : "/features.json";
-      const response = await fetch(filename);
+      const response = await fetch("/features.json");
       const data: FeaturesData = await response.json();
       setFeatures(data.features);
       setIsLoading(false);
@@ -95,6 +100,42 @@ export default function Home() {
     };
     attemptTrack();
   }, []);
+
+  function renderTextWithOptionalLink(feature: Feature, lang: "en" | "pt") {
+    const text = feature.text[lang];
+    const link = feature.link;
+    if (!link) {
+      return text;
+    }
+
+    return text.split("{link}").map((part, partIndex, parts) => (
+      <Fragment key={partIndex}>
+        {part}
+        {partIndex < parts.length - 1 && (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-400 no-underline font-medium transition-all duration-200 relative after:content-[''] after:absolute after:-bottom-0.5 after:left-0 after:w-0 after:h-0.5 after:rounded-sm after:transition-all after:duration-300 after:bg-linear-to-r after:from-blue-400 after:to-blue-300 hover:text-blue-300 hover:after:w-full"
+            onClick={() => {
+              const linkText = link.text.toLowerCase();
+              const linkUrl = link.url.toLowerCase();
+              if (linkText.includes("homies") || linkUrl.includes("homies")) {
+                trackEvent("homies-link-click");
+              } else if (
+                linkText.includes("folhinhabot") ||
+                linkUrl.includes("folhinhabot")
+              ) {
+                trackEvent("folhinhabot-link-click");
+              }
+            }}
+          >
+            {link.text}
+          </a>
+        )}
+      </Fragment>
+    ));
+  }
 
   function formatLastUpdated(lang: "en" | "pt"): string {
     if (!lastUpdatedDate) {
@@ -191,37 +232,11 @@ export default function Home() {
                   key={index}
                   className="text-base sm:text-lg text-gray-300 py-5 px-6 mb-3 bg-white/5 border border-white/5 rounded-lg transition-all duration-300 backdrop-blur-sm hover:bg-white/10 hover:border-blue-400/20 hover:translate-x-1 hover:shadow-lg last:mb-0"
                 >
-                  {feature.link ? (
-                    <>
-                      {feature.text}{" "}
-                      <a
-                        href={feature.link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-400 no-underline font-medium transition-all duration-200 relative after:content-[''] after:absolute after:-bottom-0.5 after:left-0 after:w-0 after:h-0.5 after:rounded-sm after:transition-all after:duration-300 after:bg-linear-to-r after:from-blue-400 after:to-blue-300 hover:text-blue-300 hover:after:w-full"
-                        onClick={() => {
-                          const linkText =
-                            feature.link?.text.toLowerCase() || "";
-                          const linkUrl = feature.link?.url.toLowerCase() || "";
-                          if (
-                            linkText.includes("homies") ||
-                            linkUrl.includes("homies")
-                          ) {
-                            trackEvent("homies-link-click");
-                          } else if (
-                            linkText.includes("folhinhabot") ||
-                            linkUrl.includes("folhinhabot")
-                          ) {
-                            trackEvent("folhinhabot-link-click");
-                          }
-                        }}
-                      >
-                        {feature.link.text}
-                      </a>
-                      {feature.suffix && ` ${feature.suffix}`}
-                    </>
-                  ) : (
-                    feature.text
+                  <div>{renderTextWithOptionalLink(feature, currentLang)}</div>
+                  {feature.tooltip?.[currentLang] && (
+                    <div className="mt-1 text-xs text-gray-400 leading-tight">
+                      {feature.tooltip[currentLang]}
+                    </div>
                   )}
                 </li>
               ))}
