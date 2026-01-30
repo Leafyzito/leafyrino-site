@@ -28,3 +28,12 @@
   background-size: 200% auto;
   animation: gradient-move 3s ease infinite;
 }
+
+/* Hide default marker for the download help <details> */
+.download-help-summary {
+  list-style: none;
+}
+
+.download-help-summary::-webkit-details-marker {
+  display: none;
+}

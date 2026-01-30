@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, Fragment } from "react";
+import { useState, useEffect, useCallback, useRef, Fragment } from "react";
 import Image from "next/image";
 
 declare global {
@@ -34,10 +34,26 @@ const translations = {
   en: {
     title: "Unique Features",
     lastUpdated: "Last updated:",
+    downloadHelpAriaLabel: "How to download from GitHub",
+    downloadHelpTitle: "How to download",
+    downloadHelpHeading: "How to download from GitHub",
+    downloadHelpSteps: [
+      "Open the download link (GitHub Releases).",
+      'Scroll down and click "Assets" to expand the downloads.',
+      "Pick the file that matches your operating system and download it.",
+    ],
   },
   pt: {
     title: "Features Únicas",
     lastUpdated: "Última atualização:",
+    downloadHelpAriaLabel: "Como baixar pelo GitHub",
+    downloadHelpTitle: "Como baixar",
+    downloadHelpHeading: "Como baixar pelo GitHub",
+    downloadHelpSteps: [
+      "Abra o link de download (GitHub Releases).",
+      'Role para baixo e clique em "Assets" para mostrar os downloads.',
+      "Baixe o arquivo correspondente ao seu sistema.",
+    ],
   },
 };
 
@@ -46,6 +62,7 @@ export default function Home() {
   const [features, setFeatures] = useState<Feature[]>([]);
   const [lastUpdatedDate, setLastUpdatedDate] = useState<Date | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const downloadHelpRef = useRef<HTMLDetailsElement | null>(null);
 
   const loadFeatures = useCallback(async (_lang: "en" | "pt") => {
     try {
@@ -84,6 +101,35 @@ export default function Home() {
   useEffect(() => {
     fetchLastUpdated();
   }, [fetchLastUpdated]);
+
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      const el = downloadHelpRef.current;
+      if (!el?.open) {
+        return;
+      }
+      if (event.target instanceof Node && !el.contains(event.target)) {
+        el.open = false;
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const el = downloadHelpRef.current;
+      if (!el?.open) {
+        return;
+      }
+      if (event.key === "Escape") {
+        el.open = false;
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   // Helper function to track events with retry logic
   const trackEvent = useCallback((eventName: string) => {
@@ -199,17 +245,46 @@ export default function Home() {
         </h1>
 
         <div className="mb-12">
-          <a
-            href="https://github.com/leafyzito/leafyrino/releases"
-            className="group inline-block text-lg sm:text-xl px-8 sm:px-10 py-3.5 sm:py-4 font-semibold text-white no-underline rounded-xl transition-all duration-300 relative overflow-hidden bg-linear-to-br from-blue-600 to-blue-700 shadow-lg shadow-blue-500/30 border border-white/5 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40 hover:border-white/10 active:translate-y-0 before:content-[''] before:absolute before:inset-0 before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent before:-left-full before:transition-[left] before:duration-500 before:ease-in-out group-hover:before:left-full"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => {
-              trackEvent("download-button-click");
-            }}
-          >
-            Download
-          </a>
+          <div className="flex items-center justify-center gap-3">
+            <a
+              href="https://github.com/leafyzito/leafyrino/releases"
+              className="group inline-block text-lg sm:text-xl px-8 sm:px-10 py-3.5 sm:py-4 font-semibold text-white no-underline rounded-xl transition-all duration-300 relative overflow-hidden bg-linear-to-br from-blue-600 to-blue-700 shadow-lg shadow-blue-500/30 border border-white/5 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/40 hover:border-white/10 active:translate-y-0 before:content-[''] before:absolute before:inset-0 before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent before:-left-full before:transition-[left] before:duration-500 before:ease-in-out group-hover:before:left-full"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackEvent("download-button-click");
+              }}
+            >
+              Download
+            </a>
+
+            <details
+              ref={downloadHelpRef}
+              className="download-help-details relative inline-block"
+            >
+              <summary
+                aria-label={translations[currentLang].downloadHelpAriaLabel}
+                title={translations[currentLang].downloadHelpTitle}
+                className="download-help-summary w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/10 bg-white/5 text-white/90 font-bold flex items-center justify-center cursor-pointer select-none transition-all duration-200 hover:bg-white/10 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60"
+                onClick={() => {
+                  trackEvent("help-button-click");
+                }}
+              >
+                ?
+              </summary>
+
+              <div className="absolute left-1/2 -translate-x-1/2 mt-3 w-72 sm:w-80 rounded-xl border border-white/10 bg-black/80 backdrop-blur-md shadow-xl shadow-black/40 p-4 text-left z-30">
+                <div className="text-sm font-semibold text-white/90 mb-2">
+                  {translations[currentLang].downloadHelpHeading}
+                </div>
+                <ol className="list-decimal pl-5 space-y-1.5 text-sm text-gray-200">
+                  {translations[currentLang].downloadHelpSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+            </details>
+          </div>
           <div className="mt-4 text-sm text-gray-400 opacity-75 min-h-5">
             {lastUpdatedDate ? formatLastUpdated(currentLang) : "\u00A0"}
           </div>
