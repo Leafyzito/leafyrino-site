@@ -132,13 +132,13 @@ export default function Home() {
   }, []);
 
   // Helper function to track events with retry logic
-  const trackEvent = useCallback((eventName: string) => {
+  const trackEvent = useCallback((eventName: string, eventData?: Record<string, any>) => {
     let attempts = 0;
     const maxAttempts = 10; // Try for up to 1 second
 
     const attemptTrack = () => {
       if (window.umami && typeof window.umami.track === "function") {
-        window.umami.track(eventName);
+        window.umami.track(eventName, eventData);
       } else if (attempts < maxAttempts) {
         attempts++;
         setTimeout(attemptTrack, 100);
@@ -211,7 +211,10 @@ export default function Home() {
         <div className="absolute top-0 right-0 sm:top-4 sm:right-4 z-20">
           <div className="flex bg-white/5 border border-white/10 rounded-lg overflow-hidden">
             <button
-              onClick={() => setCurrentLang("en")}
+              onClick={() => {
+                setCurrentLang("en");
+                trackEvent("switch-lang", { lang: "en" });
+              }}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer ${
                 currentLang === "en"
                   ? "bg-blue-600 text-white hover:bg-blue-700"
@@ -221,7 +224,10 @@ export default function Home() {
               ENG
             </button>
             <button
-              onClick={() => setCurrentLang("pt")}
+              onClick={() => {
+                setCurrentLang("pt");
+                trackEvent("switch-lang", { lang: "pt" });
+              }}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 cursor-pointer ${
                 currentLang === "pt"
                   ? "bg-blue-600 text-white hover:bg-blue-700"
