@@ -1,6 +1,12 @@
 {
   "features": [{
       "text": {
+        "en": "Show chatters and last live date in userinfo popup",
+        "pt": "Mostra chatters e data da última live no popup de usuário"
+      }
+    },
+    {
+      "text": {
         "en": "Option to display placeholder for messages from blocked users",
         "pt": "Opção para exibir placeholder para mensagens de usuários bloqueados"
       },
