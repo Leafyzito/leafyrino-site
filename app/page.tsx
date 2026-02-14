@@ -16,6 +16,7 @@ type Feature = {
     en: string;
     pt: string;
   };
+  date?: string; // ISO date string, e.g. "2024-01-15"
   tooltip?: Partial<{
     en: string;
     pt: string;
@@ -311,14 +312,26 @@ export default function Home() {
               {features.map((feature, index) => (
                 <li
                   key={index}
-                  className="text-base sm:text-lg text-gray-300 py-5 px-6 mb-3 bg-white/5 border border-white/5 rounded-lg transition-all duration-300 backdrop-blur-sm hover:bg-white/10 hover:border-blue-400/20 hover:translate-x-1 hover:shadow-lg last:mb-0"
+                  className="group text-base sm:text-lg text-gray-300 py-5 px-6 mb-3 bg-white/5 border border-white/5 rounded-lg transition-all duration-300 backdrop-blur-sm hover:bg-white/10 hover:border-blue-400/20 hover:translate-x-1 hover:shadow-lg last:mb-0"
                 >
-                  <div>{renderTextWithOptionalLink(feature, currentLang)}</div>
-                  {feature.tooltip?.[currentLang] && (
-                    <div className="mt-1 text-xs text-gray-400 leading-tight">
-                      {feature.tooltip[currentLang]}
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <div>{renderTextWithOptionalLink(feature, currentLang)}</div>
+                      {feature.tooltip?.[currentLang] && (
+                        <div className="mt-1 text-xs text-gray-400 leading-tight">
+                          {feature.tooltip[currentLang]}
+                        </div>
+                      )}
                     </div>
-                  )}
+                    {feature.date && (
+                      <span className="shrink-0 text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        {new Intl.DateTimeFormat(
+                          currentLang === "pt" ? "pt-BR" : "en-US",
+                          { year: "numeric", month: "short", day: "numeric" }
+                        ).format(new Date(feature.date))}
+                      </span>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>

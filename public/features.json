@@ -1,49 +1,54 @@
 {
-  "features": [{
-      "text": {
-        "en": "Show chatters and last live date in userinfo popup",
-        "pt": "Mostra chatters e data da última live no popup de usuário"
-      }
-    },
-    {
-      "text": {
-        "en": "Option to display placeholder for messages from blocked users",
-        "pt": "Opção para exibir placeholder para mensagens de usuários bloqueados"
-      },
-      "tooltip": {
-        "en": "Settings > Ignores > Users > Placeholder option on the dropdown",
-        "pt": "Settings > Ignores > Users > Opção de placeholder no dropdown"
-      }
-    },
-    {
-      "text": {
-        "en": "Tab color customization for each chat",
-        "pt": "Personalização da cor da aba para cada chat"
-      },
-      "tooltip": {
-        "en": "Right click chat tab > Tab Color",
-        "pt": "Clique com o botão direito na aba do chat > Tab Color"
-      }
-    },
-    {
-      "text": {
-        "en": "Show {link} badges",
-        "pt": "Mostra badges do {link}"
-      },
-      "link": {
-        "text": "FolhinhaBot",
-        "url": "https://folhinhabot.com/"
-      }
-    },
-    {
-      "text": {
-        "en": "Show {link} badges",
-        "pt": "Mostra badges do {link}"
-      },
-      "link": {
-        "text": "Homies",
-        "url": "https://chatterinohomies.com/"
-      }
-    }
-  ]
+    "features": [{
+            "text": {
+                "en": "Show chatters and last live date in userinfo popup",
+                "pt": "Mostra chatters e data da última live no popup de usuário"
+            },
+            "date": "2026-02-06"
+        },
+        {
+            "text": {
+                "en": "Option to display placeholder for messages from blocked users",
+                "pt": "Opção para exibir placeholder para mensagens de usuários bloqueados"
+            },
+            "tooltip": {
+                "en": "Settings > Ignores > Users > Placeholder option on the dropdown",
+                "pt": "Settings > Ignores > Users > Opção de placeholder no dropdown"
+            },
+            "date": "2026-01-29"
+        },
+        {
+            "text": {
+                "en": "Tab color customization for each chat",
+                "pt": "Personalização da cor da aba para cada chat"
+            },
+            "tooltip": {
+                "en": "Right click chat tab > Tab Color",
+                "pt": "Clique com o botão direito na aba do chat > Tab Color"
+            },
+            "date": "2026-01-20"
+        },
+        {
+            "text": {
+                "en": "Show {link} badges",
+                "pt": "Mostra badges do {link}"
+            },
+            "link": {
+                "text": "FolhinhaBot",
+                "url": "https://folhinhabot.com/"
+            },
+            "date": "2026-01-20"
+        },
+        {
+            "text": {
+                "en": "Show {link} badges",
+                "pt": "Mostra badges do {link}"
+            },
+            "link": {
+                "text": "Homies",
+                "url": "https://chatterinohomies.com/"
+            },
+            "date": "2026-01-19"
+        }
+    ]
 }
