@@ -57,9 +57,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Script
-          src="https://insights.folhinhabot.com/script.js"
+          src="https://insights.leafyzito.dev/script.js"
           data-website-id="2c4229f4-a03e-4aee-be0c-9cc5d2d52ec5"
-          data-host-url="https://insights.folhinhabot.com"
+          data-host-url="https://insights.leafyzito.dev"
           data-auto-track="true"
           strategy="afterInteractive"
         />
