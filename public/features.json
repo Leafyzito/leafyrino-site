@@ -1,13 +1,6 @@
 {
     "features": [{
             "text": {
-                "en": "/clearsystemmessages and /clearallsystemmessages commands to clear system messages from one or all chats",
-                "pt": "Comandos /clearsystemmessages e /clearallsystemmessages para limpar mensagens do sistema de um ou todos os chats"
-            },
-            "date": "2026-02-20"
-        },
-        {
-            "text": {
                 "en": "Show chatters and last live date in userinfo popup",
                 "pt": "Mostra chatters e data da última live no popup de usuário"
             },
