@@ -1,8 +1,8 @@
 {
     "features": [{
             "text": {
-                "en": "Show chatters and last live date in userinfo popup",
-                "pt": "Mostra chatters e data da última live no popup de usuário"
+                "en": "Show chatters, last live date and color in userinfo popup",
+                "pt": "Mostra chatters, data da última live e cor no popup de usuário"
             },
             "date": "2026-02-06"
         },
