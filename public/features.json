@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "Tab highlight color now uses the color of the most recent highlighted message or mention, with an option to always use the default theme color",
+                "pt": "Cor de destaque da aba agora usa a cor da mensagem ou menção mais recente, com uma opção para sempre usar a cor do tema padrão"
+            },
+            "date": "2026-03-14"
+        },
+        {
+            "text": {
                 "en": "Show chatters, last live date and color in userinfo popup",
                 "pt": "Mostra chatters, data da última live e cor no popup de usuário"
             },
