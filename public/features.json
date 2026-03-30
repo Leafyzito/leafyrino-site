@@ -1,6 +1,17 @@
 {
     "features": [{
             "text": {
+                "en": "Channel point predictions panel with the ability to place bets on the winning outcome",
+                "pt": "Painel de previsões de pontos do canal, permitindo apostar no resultado vencedor"
+            },
+            "tooltip": {
+                "en": "Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
+                "pt": "Settings > Accounts > Add > Twitch (Device) > Siga as instruções"
+            },
+            "date": "2026-03-30"
+        },
+        {
+            "text": {
                 "en": "Tab highlight color now uses the color of the most recent highlighted message or mention, with an option to always use the default theme color",
                 "pt": "Cor de destaque da aba agora usa a cor da mensagem ou menção mais recente, com uma opção para sempre usar a cor do tema padrão"
             },
