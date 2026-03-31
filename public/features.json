@@ -5,8 +5,8 @@
                 "pt": "Painéis de previsões de pontos do canal (e apostas) e mensagens fixadas nos chats"
             },
             "tooltip": {
-                "en": "Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
-                "pt": "Settings > Accounts > Add > Twitch (Device) > Siga as instruções"
+                "en": "To make this feature work, you need to re-add your Twitch account in Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
+                "pt": "Para que esta feature funcione, você precisa re-adicionar sua conta da Twitch novamente em Settings > Accounts > Add > Twitch (Device) > Siga as instruções"
             },
             "date": "2026-03-30"
         },
