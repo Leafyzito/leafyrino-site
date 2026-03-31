@@ -1,8 +1,8 @@
 {
     "features": [{
             "text": {
-                "en": "Channel point predictions panel with the ability to place bets on the winning outcome",
-                "pt": "Painel de previsões de pontos do canal, permitindo apostar no resultado vencedor"
+                "en": "Channel point predictions (and betting) and pinned message panels in chat splits",
+                "pt": "Painéis de previsões de pontos do canal (e apostas) e mensagens fixadas nos chats"
             },
             "tooltip": {
                 "en": "Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
