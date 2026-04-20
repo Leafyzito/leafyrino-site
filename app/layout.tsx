@@ -63,6 +63,14 @@ export default function RootLayout({
           data-auto-track="true"
           strategy="afterInteractive"
         />
+        <Script
+          src="https://insights.leafyzito.dev/recorder.js"
+          data-website-id="2c4229f4-a03e-4aee-be0c-9cc5d2d52ec5"
+          data-sample-rate="1"
+          data-mask-level="moderate"
+          data-max-duration="300000"
+          strategy="afterInteractive"
+        />
         {children}
       </body>
     </html>
