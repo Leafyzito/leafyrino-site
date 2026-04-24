@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "Messages per second indicator in chat splits",
+                "pt": "Indicador de mensagens por segundo em chats"
+            },
+            "date": "2026-04-24"
+        },
+        {
+            "text": {
                 "en": "Channel point predictions (and betting) and pinned message panels in chat splits",
                 "pt": "Painéis de previsões de pontos do canal (e apostas) e mensagens fixadas nos chats"
             },
@@ -12,8 +19,8 @@
         },
         {
             "text": {
-                "en": "Tab highlight color now uses the color of the most recent highlighted message or mention, with an option to always use the default theme color",
-                "pt": "Cor de destaque da aba agora usa a cor da mensagem ou menção mais recente, com uma opção para sempre usar a cor do tema padrão"
+                "en": "Tab highlight color uses the color of the most recent highlighted message or mention",
+                "pt": "Cor de destaque da aba usa a cor da mensagem ou menção mais recente"
             },
             "date": "2026-03-14"
         },
