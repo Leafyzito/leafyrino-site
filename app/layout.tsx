@@ -62,6 +62,7 @@ export default function RootLayout({
           data-host-url="https://insights.leafyzito.dev"
           data-auto-track="true"
           strategy="afterInteractive"
+          data-performance="true"
         />
         <Script
           src="https://insights.leafyzito.dev/recorder.js"
