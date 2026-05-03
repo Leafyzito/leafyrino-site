@@ -8,14 +8,14 @@
         },
         {
             "text": {
-                "en": "Channel point predictions (and betting) and pinned message panels in chat splits",
-                "pt": "Painéis de previsões de pontos do canal (e apostas) e mensagens fixadas nos chats"
+                "en": "Pinned message, prediction and poll panels in chat splits",
+                "pt": "Painéis de mensagens fixadas, previsões e enquetes nos chats"
             },
             "tooltip": {
-                "en": "To make this feature work, you need to re-add your Twitch account in Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
-                "pt": "Para que esta feature funcione, você precisa re-adicionar sua conta da Twitch novamente em Settings > Accounts > Add > Twitch (Device) > Siga as instruções"
+                "en": "To make these features work, you need to re-add your Twitch account in Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
+                "pt": "Para que estas features funcionem, você precisa re-adicionar sua conta da Twitch novamente em Settings > Accounts > Add > Twitch (Device) > Siga as instruções"
             },
-            "date": "2026-03-30"
+            "date": "2026-05-03"
         },
         {
             "text": {
