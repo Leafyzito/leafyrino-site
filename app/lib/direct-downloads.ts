@@ -22,19 +22,19 @@ export const DIRECT_DOWNLOADS: DirectDownloadItem[] = [
     formatKey: "dmg",
   },
   {
-    filename: "Chatterino7.Nightly.Installer.exe",
+    filename: "Leafyrino7.Nightly.Installer.exe",
     platform: "win",
     os: "win",
     formatKey: "installer",
   },
   {
-    filename: "Chatterino-x86_64.AppImage",
+    filename: "Leafyrino7-x86_64.AppImage",
     platform: "linux",
     os: "linux",
     formatKey: "appimage",
   },
   {
-    filename: "Chatterino7.Nightly.Portable.zip",
+    filename: "Leafyrino7.Nightly.Portable.zip",
     platform: "win-portable",
     os: "win",
     formatKey: "portable",
