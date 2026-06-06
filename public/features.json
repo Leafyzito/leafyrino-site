@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "Twitch Badge picker",
+                "pt": "Selecionador de badges da Twitch"
+            },
+            "date": "2026-06-06"
+        },
+        {
+            "text": {
                 "en": "Messages per second indicator in chat splits",
                 "pt": "Indicador de mensagens por segundo em chats"
             },
@@ -8,8 +15,8 @@
         },
         {
             "text": {
-                "en": "Pinned message, prediction and poll panels in chat splits",
-                "pt": "Painéis de mensagens fixadas, previsões e enquetes nos chats"
+                "en": "Interactable pinned message, prediction and poll banners in chat splits",
+                "pt": "Banners de mensagens fixadas, previsões e enquetes nos chats interativos"
             },
             "tooltip": {
                 "en": "To make these features work, you need to re-add your Twitch account in Settings > Accounts > Add > Twitch (Device) > Follow the instructions",
@@ -26,8 +33,8 @@
         },
         {
             "text": {
-                "en": "Show chatters, last live date and color in userinfo popup",
-                "pt": "Mostra chatters, data da última live e cor no popup de usuário"
+                "en": "Show chatters, last live date and color and more in usercard popup",
+                "pt": "Mostra chatters, data da última live e cor e mais no popup de usuário"
             },
             "date": "2026-02-06"
         },
