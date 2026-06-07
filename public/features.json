@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "New community made themes",
+                "pt": "Novos temas feitos pela comunidade"
+            },
+            "date": "2026-06-07"
+        },
+        {
+            "text": {
                 "en": "Twitch Badge picker",
                 "pt": "Selecionador de badges da Twitch"
             },
