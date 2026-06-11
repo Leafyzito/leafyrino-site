@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "Twitch follow events in chat",
+                "pt": "Eventos de follow na Twitch no chat"
+            },
+            "date": "2026-06-11"
+        },
+        {
+            "text": {
                 "en": "New community made themes",
                 "pt": "Novos temas feitos pela comunidade"
             },
