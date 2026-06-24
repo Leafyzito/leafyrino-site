@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "Channel points history chart",
+                "pt": "Gráfico de histórico de pontos do canal"
+            },
+            "date": "2026-06-24"
+        },
+        {
+            "text": {
                 "en": "Twitch follow events in chat",
                 "pt": "Eventos de follow na Twitch no chat"
             },
