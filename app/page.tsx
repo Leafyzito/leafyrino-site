@@ -16,6 +16,9 @@ import {
 } from "./lib/direct-downloads";
 import { getPreferredDownloadPlatform } from "./lib/detect-preferred-platform";
 import { translations, type AppLang } from "./lib/translations";
+import SuggestionsDialog, {
+  type SuggestionsDialogHandle,
+} from "./SuggestionsDialog";
 
 declare global {
   interface Window {
@@ -166,6 +169,7 @@ export default function Home() {
   const [primaryPlatform, setPrimaryPlatform] =
     useState<DownloadPlatform | null>(null);
   const downloadHelpRef = useRef<HTMLDetailsElement | null>(null);
+  const suggestionsDialogRef = useRef<SuggestionsDialogHandle>(null);
 
   const loadFeatures = useCallback(async (_lang: AppLang) => {
     try {
@@ -326,9 +330,8 @@ export default function Home() {
       {/* Background overlay */}
       <div className="fixed inset-0 pointer-events-none z-0 bg-blue-500/5"></div>
 
-      <div className="max-w-3xl w-full text-center relative z-10 animate-fade-in">
-        {/* Language Toggle Button */}
-        <div className="absolute top-0 right-0 sm:top-4 sm:right-4 z-20">
+      <div className="max-w-3xl w-full text-center relative z-10 animate-fade-in pt-12 sm:pt-14">
+        <div className="absolute top-0 left-0 right-0 sm:top-4 sm:left-4 sm:right-4 z-20 flex items-center justify-between gap-3">
           <div className="flex bg-white/5 border border-white/10 rounded-lg overflow-hidden">
             <button
               onClick={() => {
@@ -357,7 +360,25 @@ export default function Home() {
               PT
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              suggestionsDialogRef.current?.open();
+            }}
+            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-gray-300 transition-all duration-300 hover:bg-white/10 hover:text-white"
+          >
+            {translations[currentLang].suggestionsButton}
+          </button>
         </div>
+
+        <SuggestionsDialog
+          ref={suggestionsDialogRef}
+          currentLang={currentLang}
+          onOpen={() => {
+            trackEvent("suggestions-open");
+          }}
+        />
 
         <h1 className="text-5xl sm:text-6xl font-bold mb-4 sm:mb-5 tracking-tight transition-all duration-300 bg-linear-to-r from-emerald-300 via-green-400 to-emerald-300 bg-200 bg-clip-text text-transparent animate-gradient-move hover:drop-shadow-lg pb-1 flex items-center justify-center gap-3 sm:gap-4">
           <Image
