@@ -17,6 +17,8 @@ export type SuggestionsDialogHandle = {
 type SuggestionsDialogProps = {
   currentLang: AppLang;
   onOpen?: () => void;
+  onCancel?: () => void;
+  onSend?: () => void;
 };
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
@@ -24,7 +26,7 @@ type SubmitState = "idle" | "submitting" | "success" | "error";
 const SuggestionsDialog = forwardRef<
   SuggestionsDialogHandle,
   SuggestionsDialogProps
->(function SuggestionsDialog({ currentLang, onOpen }, ref) {
+>(function SuggestionsDialog({ currentLang, onOpen, onCancel, onSend }, ref) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -98,6 +100,7 @@ const SuggestionsDialog = forwardRef<
 
     setValidationError("");
     setSubmitState("submitting");
+    onSend?.();
 
     try {
       const response = await fetch("/api/suggestions", {
@@ -214,7 +217,10 @@ const SuggestionsDialog = forwardRef<
         <div className="flex items-center justify-end gap-2.5 pt-1">
           <button
             type="button"
-            onClick={closeDialog}
+            onClick={() => {
+              onCancel?.();
+              closeDialog();
+            }}
             disabled={isSubmitting}
             className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-gray-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-60"
           >

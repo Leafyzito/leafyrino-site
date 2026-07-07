@@ -378,6 +378,12 @@ export default function Home() {
           onOpen={() => {
             trackEvent("suggestions-open");
           }}
+          onCancel={() => {
+            trackEvent("suggestions-cancel");
+          }}
+          onSend={() => {
+            trackEvent("suggestions-send");
+          }}
         />
 
         <h1 className="text-5xl sm:text-6xl font-bold mb-4 sm:mb-5 tracking-tight transition-all duration-300 bg-linear-to-r from-emerald-300 via-green-400 to-emerald-300 bg-200 bg-clip-text text-transparent animate-gradient-move hover:drop-shadow-lg pb-1 flex items-center justify-center gap-3 sm:gap-4">
