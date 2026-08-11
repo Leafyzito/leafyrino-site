@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "YouTube chat splits (read only)",
+                "pt": "Chats do YouTube (somente leitura)"
+            },
+            "date": "2026-08-11"
+        },
+        {
+            "text": {
                 "en": "Channel points history chart",
                 "pt": "Gráfico de histórico de pontos do canal"
             },
