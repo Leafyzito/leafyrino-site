@@ -1,6 +1,13 @@
 {
     "features": [{
             "text": {
+                "en": "Integrated Potatbotat and Supibot commands",
+                "pt": "Comandos do Potatbotat e Supibot integrados"
+            },
+            "date": "2026-10-09"
+        },
+        {
+            "text": {
                 "en": "YouTube chat splits (read only)",
                 "pt": "Chats do YouTube (somente leitura)"
             },
