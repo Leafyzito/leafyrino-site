@@ -637,7 +637,7 @@ export default function Home({ features }: { features: Feature[] }) {
                 rel="noopener noreferrer"
                 className="text-white/60 hover:text-white"
               >
-                leafyzito
+                Leafyzito
               </a>
             </span>
           </p>
