@@ -607,7 +607,7 @@ export default function Home({ features }: { features: Feature[] }) {
       </main>
 
       <footer className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-sm text-white/40 sm:px-6">
           <p>
             {t.footerBasedOn}{" "}
             <a
@@ -618,29 +618,26 @@ export default function Home({ features }: { features: Feature[] }) {
             >
               Chatterino
             </a>
-          </p>
-          <p className="flex items-center gap-4">
+            <span className="mx-2 text-white/20">·</span>
+            {t.footerMadeBy}{" "}
             <a
-              href={GITHUB_URL}
+              href="https://github.com/Leafyzito"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-white/60 hover:text-white"
+              className="text-white/60 hover:text-white"
             >
-              <FaGithub className="h-3.5 w-3.5" aria-hidden />
-              GitHub
+              Leafyzito
             </a>
-            <span>
-              {t.footerMadeBy}{" "}
-              <a
-                href="https://github.com/Leafyzito"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/60 hover:text-white"
-              >
-                Leafyzito
-              </a>
-            </span>
           </p>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/55 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <FaGithub className="h-[18px] w-[18px]" aria-hidden />
+          </a>
         </div>
       </footer>
 
