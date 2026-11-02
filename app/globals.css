@@ -1,5 +1,32 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Sampled from the logo */
+  --color-leaf-200: #d3e6d3;
+  --color-leaf-300: #aed0af;
+  --color-leaf-400: #84ae86;
+  --color-leaf-500: #5f9160;
+  --color-leaf-600: #4b774c;
+  --color-leaf-900: #1a2a1b;
+  --color-leaf-950: #0c160d;
+
+  --color-ink: #0a0c0a;
+  --color-panel: #111411;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -11,33 +38,25 @@
   }
 }
 
-@keyframes gradient-move {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 .animate-fade-in {
-  animation: fade-in 0.6s ease-out;
-}
-
-.animate-gradient-move {
-  background-size: 200% auto;
-  animation: gradient-move 3s ease infinite;
-}
-
-/* Hide default marker for the download help <details> */
-.download-help-summary {
-  list-style: none;
-}
-
-.download-help-summary::-webkit-details-marker {
-  display: none;
+  animation: fade-in 0.6s ease-out both;
 }
 
 .suggestions-dialog::backdrop {
   background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

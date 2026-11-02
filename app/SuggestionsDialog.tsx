@@ -130,7 +130,7 @@ const SuggestionsDialog = forwardRef<
   return (
     <dialog
       ref={dialogRef}
-      className="suggestions-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-white/10 bg-gray-900/95 p-0 text-gray-200 shadow-xl shadow-black/40 backdrop-blur-md open:flex open:flex-col"
+      className="suggestions-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/10 bg-panel p-0 text-gray-200 shadow-xl shadow-black/40 backdrop-blur-md open:flex open:flex-col"
       onCancel={(event) => {
         event.preventDefault();
         closeDialog();
@@ -167,7 +167,7 @@ const SuggestionsDialog = forwardRef<
             placeholder={t.suggestionsTitlePlaceholder}
             maxLength={256}
             disabled={isSubmitting}
-            className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-blue-400/40 focus:outline-none focus:ring-2 focus:ring-blue-400/30 disabled:opacity-60"
+            className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-leaf-400/50 focus:outline-none focus:ring-2 focus:ring-leaf-400/25 disabled:opacity-60"
           />
         </div>
 
@@ -192,7 +192,7 @@ const SuggestionsDialog = forwardRef<
             rows={5}
             required
             disabled={isSubmitting}
-            className="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-blue-400/40 focus:outline-none focus:ring-2 focus:ring-blue-400/30 disabled:opacity-60"
+            className="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-leaf-400/50 focus:outline-none focus:ring-2 focus:ring-leaf-400/25 disabled:opacity-60"
           />
         </div>
 
@@ -209,7 +209,7 @@ const SuggestionsDialog = forwardRef<
         )}
 
         {submitState === "success" && (
-          <p className="text-sm text-emerald-400" role="status">
+          <p className="text-sm text-leaf-300" role="status">
             {t.suggestionsSuccess}
           </p>
         )}
@@ -222,14 +222,14 @@ const SuggestionsDialog = forwardRef<
               closeDialog();
             }}
             disabled={isSubmitting}
-            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-gray-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-60"
+            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-gray-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-60 cursor-pointer"
           >
             {t.suggestionsCancel}
           </button>
           <button
             type="submit"
             disabled={!canSend}
-            className="rounded-lg border border-emerald-500/30 bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-leaf-400 px-4 py-2 text-sm font-semibold text-leaf-950 transition-colors hover:bg-leaf-300 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
             {t.suggestionsSend}
           </button>

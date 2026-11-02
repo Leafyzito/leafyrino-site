@@ -1,5 +1,6 @@
 {
     "features": [{
+            "icon": "terminal",
             "text": {
                 "en": "Integrated Potatbotat and Supibot commands",
                 "pt": "Comandos do Potatbotat e Supibot integrados"
@@ -7,6 +8,7 @@
             "date": "2026-10-09"
         },
         {
+            "icon": "youtube",
             "text": {
                 "en": "YouTube chat splits (read only)",
                 "pt": "Chats do YouTube (somente leitura)"
@@ -14,6 +16,7 @@
             "date": "2026-08-11"
         },
         {
+            "icon": "chart",
             "text": {
                 "en": "Channel points history chart",
                 "pt": "Gráfico de histórico de pontos do canal"
@@ -21,6 +24,7 @@
             "date": "2026-06-24"
         },
         {
+            "icon": "follow",
             "text": {
                 "en": "Twitch follow events in chat",
                 "pt": "Eventos de follow na Twitch no chat"
@@ -28,6 +32,7 @@
             "date": "2026-06-11"
         },
         {
+            "icon": "palette",
             "text": {
                 "en": "New community made themes",
                 "pt": "Novos temas feitos pela comunidade"
@@ -35,6 +40,7 @@
             "date": "2026-06-07"
         },
         {
+            "icon": "eyedropper",
             "text": {
                 "en": "Twitch Badge picker and color picker",
                 "pt": "Selecionador de badges da Twitch e selecionador de cor"
@@ -42,6 +48,7 @@
             "date": "2026-06-06"
         },
         {
+            "icon": "gauge",
             "text": {
                 "en": "Messages per second indicator in chat splits",
                 "pt": "Indicador de mensagens por segundo em chats"
@@ -49,6 +56,7 @@
             "date": "2026-04-24"
         },
         {
+            "icon": "pin",
             "text": {
                 "en": "Interactable pinned message, prediction and poll banners in chat splits",
                 "pt": "Banners de mensagens fixadas, previsões e enquetes nos chats interativos"
@@ -60,6 +68,7 @@
             "date": "2026-05-03"
         },
         {
+            "icon": "highlighter",
             "text": {
                 "en": "Tab highlight color uses the color of the most recent highlighted message or mention",
                 "pt": "Cor de destaque da aba usa a cor da mensagem ou menção mais recente"
@@ -67,6 +76,7 @@
             "date": "2026-03-14"
         },
         {
+            "icon": "usercard",
             "text": {
                 "en": "Show chatters, last live date, color, 7TV paint and more in usercard popup",
                 "pt": "Mostra chatters, data da última live, cor, pintura 7TV e mais no popup de usuário"
@@ -74,6 +84,7 @@
             "date": "2026-02-06"
         },
         {
+            "icon": "blocked",
             "text": {
                 "en": "Option to display placeholder for messages from blocked users",
                 "pt": "Opção para exibir placeholder para mensagens de usuários bloqueados"
@@ -85,6 +96,7 @@
             "date": "2026-01-29"
         },
         {
+            "icon": "tabcolor",
             "text": {
                 "en": "Tab color customization for each chat",
                 "pt": "Personalização da cor da aba para cada chat"
@@ -96,6 +108,7 @@
             "date": "2026-01-20"
         },
         {
+            "icon": "badge",
             "text": {
                 "en": "Show {link} badges",
                 "pt": "Mostra badges do {link}"
@@ -107,6 +120,7 @@
             "date": "2026-01-20"
         },
         {
+            "icon": "badge",
             "text": {
                 "en": "Show {link} badges",
                 "pt": "Mostra badges do {link}"

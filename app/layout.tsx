@@ -1,46 +1,45 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-
-import leafyrinoLogo from "@/public/leafyrino-logo.png";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 const baseUrl = "https://leafyrino.leafyzito.dev";
-
-// Construct absolute URL for the image
-const imageUrl = `${baseUrl.replace(/\/$/, "")}/leafyrino-logo.png`;
+const description =
+  "Chatterino, with a little extra. A fork that brings together my favorite features from other forks, plus a few of my own.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: "Leafyrino",
+  description,
   openGraph: {
     type: "website",
     title: "Leafyrino",
+    description,
     url: baseUrl,
     images: [
       {
-        url: imageUrl,
+        url: "/og.png",
         width: 1200,
-        height: 1200,
-        alt: "Leafyrino Logo",
+        height: 630,
+        alt: "Leafyrino",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Leafyrino",
-    images: [imageUrl],
+    description,
+    images: ["/og.png"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0c0a",
 };
 
 export default function RootLayout({
@@ -50,12 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href={leafyrinoLogo.src} />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={geistSans.variable}>
         <Script
           src="https://insights.leafyzito.dev/script.js"
           data-website-id="2c4229f4-a03e-4aee-be0c-9cc5d2d52ec5"
