@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import type { IconType } from "react-icons";
 import {
+  FaArrowsRotate,
   FaCertificate,
   FaChartLine,
   FaEyeDropper,
@@ -53,6 +54,7 @@ const FEATURE_ICONS: Record<string, IconType> = {
   blocked: FaEyeSlash,
   tabcolor: FaFillDrip,
   badge: FaCertificate,
+  update: FaArrowsRotate,
 };
 
 export function renderFeatureIcon(feature: Feature, className: string) {

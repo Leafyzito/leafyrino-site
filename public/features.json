@@ -1,5 +1,17 @@
 {
     "features": [{
+            "icon": "update",
+            "text": {
+                "en": "Update notifications, with one-click updates on Windows",
+                "pt": "Avisos de atualização, com atualização em um clique no Windows"
+            },
+            "tooltip": {
+                "en": "Download the latest version once to get it. After that, Leafyrino lets you know when a new build is out.",
+                "pt": "Baixe a versão mais recente uma vez para ter isso. Depois disso, o Leafyrino avisa quando sair uma build nova."
+            },
+            "date": "2026-11-11"
+        },
+        {
             "icon": "terminal",
             "text": {
                 "en": "Integrated Potatbotat and Supibot commands",
