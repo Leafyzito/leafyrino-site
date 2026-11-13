@@ -12,6 +12,7 @@ import {
   FaIdCard,
   FaLeaf,
   FaPalette,
+  FaRainbow,
   FaTerminal,
   FaThumbtack,
   FaUserPlus,
@@ -55,6 +56,7 @@ const FEATURE_ICONS: Record<string, IconType> = {
   tabcolor: FaFillDrip,
   badge: FaCertificate,
   update: FaArrowsRotate,
+  rainbow: FaRainbow,
 };
 
 export function renderFeatureIcon(feature: Feature, className: string) {

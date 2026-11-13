@@ -1,9 +1,21 @@
 {
     "features": [{
+            "icon": "rainbow",
+            "text": {
+                "en": "Change your chat color after every message",
+                "pt": "Mude sua cor no chat a cada mensagem"
+            },
+            "tooltip": {
+                "en": "Settings > Leafyrino > Chat color. Pick which colors to go through, in order or at random.",
+                "pt": "Settings > Leafyrino > Chat color. Escolha as cores que vão ser usadas, em ordem ou aleatórias."
+            },
+            "date": "2026-11-13"
+        },
+        {
             "icon": "update",
             "text": {
-                "en": "Update notifications, with one-click updates on Windows",
-                "pt": "Avisos de atualização, com atualização em um clique no Windows"
+                "en": "Update notifications, with one-click updates on Windows and Flatpak",
+                "pt": "Avisos de atualização, com atualização em um clique no Windows e Flatpak"
             },
             "tooltip": {
                 "en": "Download the latest version once to get it. After that, Leafyrino lets you know when a new build is out.",
