@@ -1,5 +1,17 @@
 {
     "features": [{
+            "icon": "filter",
+            "text": {
+                "en": "Apply search filters easily from a sidebar",
+                "pt": "Aplique filtros na busca facilmente pela barra lateral"
+            },
+            "tooltip": {
+                "en": "Open search (Ctrl+F) and click Filters to pick message types, badges, users and more.",
+                "pt": "Abra a busca (Ctrl+F) e clique em Filters para escolher tipos de mensagem, insígnias, usuários e mais."
+            },
+            "date": "2026-11-15"
+        },
+        {
             "icon": "rainbow",
             "text": {
                 "en": "Change your chat color after every message",

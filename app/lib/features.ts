@@ -7,6 +7,7 @@ import {
   FaEyeDropper,
   FaEyeSlash,
   FaFillDrip,
+  FaFilter,
   FaGaugeHigh,
   FaHighlighter,
   FaIdCard,
@@ -57,6 +58,7 @@ const FEATURE_ICONS: Record<string, IconType> = {
   badge: FaCertificate,
   update: FaArrowsRotate,
   rainbow: FaRainbow,
+  filter: FaFilter,
 };
 
 export function renderFeatureIcon(feature: Feature, className: string) {
