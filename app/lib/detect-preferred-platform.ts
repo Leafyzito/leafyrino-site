@@ -1,10 +1,10 @@
-import type { DownloadPlatform } from "./direct-downloads";
+import type { DownloadOs } from "./direct-downloads";
 
 /**
- * Best-effort OS → platform for featured download (Windows → installer .exe).
+ * Best-effort OS for the featured download.
  * Mobile → null (show all options equally). Any other failure to classify → "win".
  */
-export function getPreferredDownloadPlatform(): DownloadPlatform | null {
+export function getPreferredDownloadOs(): DownloadOs | null {
   if (typeof navigator === "undefined") {
     return "win";
   }

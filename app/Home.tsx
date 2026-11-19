@@ -11,18 +11,20 @@ import Image from "next/image";
 import {
   FaApple,
   FaArrowRight,
+  FaChevronDown,
   FaGithub,
   FaLinux,
   FaUpRightFromSquare,
   FaWindows,
 } from "react-icons/fa6";
 import {
-  DIRECT_DOWNLOADS,
+  DOWNLOAD_GROUPS,
   directAssetUrl,
   type DirectDownloadItem,
-  type DownloadPlatform,
+  type DownloadGroup,
+  type DownloadOs,
 } from "./lib/direct-downloads";
-import { getPreferredDownloadPlatform } from "./lib/detect-preferred-platform";
+import { getPreferredDownloadOs } from "./lib/detect-preferred-platform";
 import { renderFeatureIcon, type Feature } from "./lib/features";
 import { trackEvent } from "./lib/track";
 import { translations, type AppLang } from "./lib/translations";
@@ -48,10 +50,10 @@ function useIsClient() {
   );
 }
 
-function usePreferredPlatform() {
-  return useSyncExternalStore<DownloadPlatform | null | undefined>(
+function usePreferredOs() {
+  return useSyncExternalStore<DownloadOs | null | undefined>(
     noopSubscribe,
-    getPreferredDownloadPlatform,
+    getPreferredDownloadOs,
     () => undefined
   );
 }
@@ -84,17 +86,11 @@ function formatDate(date: Date | string, lang: AppLang) {
   }).format(typeof date === "string" ? new Date(date) : date);
 }
 
-function OsIcon({
-  item,
-  className,
-}: {
-  item: DirectDownloadItem;
-  className: string;
-}) {
-  if (item.os === "mac") {
+function OsIcon({ os, className }: { os: DownloadOs; className: string }) {
+  if (os === "mac") {
     return <FaApple className={className} aria-hidden />;
   }
-  if (item.os === "win") {
+  if (os === "win") {
     return <FaWindows className={className} aria-hidden />;
   }
   return <FaLinux className={className} aria-hidden />;
@@ -132,16 +128,10 @@ function LangSwitch({
   );
 }
 
-const HELP_PANEL_WIDTH = 288;
-const HELP_PANEL_GAP = 12;
-
-// Opens to the right of the "?" when there's room, otherwise centered under
-// the download block (the nearest relative ancestor)
-function DownloadHelp({ lang }: { lang: AppLang }) {
-  const t = translations[lang];
-  const ref = useRef<HTMLDetailsElement>(null);
-  const [placement, setPlacement] = useState<"right" | "below">("below");
-
+// Closes an open <details> on outside click or Escape
+function useDismissableDetails(
+  ref: React.RefObject<HTMLDetailsElement | null>
+) {
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
       const el = ref.current;
@@ -165,7 +155,19 @@ function DownloadHelp({ lang }: { lang: AppLang }) {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [ref]);
+}
+
+const HELP_PANEL_WIDTH = 288;
+const HELP_PANEL_GAP = 12;
+
+// Opens to the right of the "?" when there's room, otherwise centered under
+// the download block (the nearest relative ancestor)
+function DownloadHelp({ lang }: { lang: AppLang }) {
+  const t = translations[lang];
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [placement, setPlacement] = useState<"right" | "below">("below");
+  useDismissableDetails(ref);
 
   const handleSummaryClick = (event: React.MouseEvent<HTMLElement>) => {
     trackEvent("help-button-click");
@@ -220,10 +222,74 @@ function DownloadHelp({ lang }: { lang: AppLang }) {
   );
 }
 
+function DownloadMenu({
+  group,
+  lang,
+  align,
+  summaryClassName,
+  onDownload,
+  children,
+}: {
+  group: DownloadGroup;
+  lang: AppLang;
+  align: "center" | "right";
+  summaryClassName: string;
+  onDownload: (item: DirectDownloadItem) => void;
+  children: React.ReactNode;
+}) {
+  const t = translations[lang];
+  const ref = useRef<HTMLDetailsElement>(null);
+  useDismissableDetails(ref);
+
+  return (
+    <details ref={ref} className="group/menu relative">
+      <summary
+        aria-label={t.moreOptionsAria[group.os]}
+        onClick={() => {
+          if (!ref.current?.open) {
+            trackEvent("download-menu-open", { os: group.os });
+          }
+        }}
+        className={`cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden ${summaryClassName}`}
+      >
+        {children}
+      </summary>
+      <ul
+        className={`absolute top-full z-30 mt-2 w-64 rounded-xl border border-white/10 bg-panel p-1.5 text-left shadow-2xl shadow-black/60 ${
+          align === "right" ? "right-0" : "left-1/2 -translate-x-1/2"
+        }`}
+      >
+        {group.items.map((item) => (
+          <li key={item.filename}>
+            <a
+              href={directAssetUrl(item.filename)}
+              aria-label={t.downloadAria[item.variant]}
+              onClick={() => {
+                onDownload(item);
+                if (ref.current) {
+                  ref.current.open = false;
+                }
+              }}
+              className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white"
+            >
+              {t.formatLabel[item.variant]}
+              {item.experimental && (
+                <span className="text-[11px] text-white/35">
+                  {t.experimentalTag}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function DownloadSection({ lang }: { lang: AppLang }) {
   const t = translations[lang];
   // undefined = not detected yet, null = mobile
-  const platform = usePreferredPlatform();
+  const os = usePreferredOs();
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -275,22 +341,39 @@ function DownloadSection({ lang }: { lang: AppLang }) {
     </span>
   );
 
-  if (platform === null) {
+  if (os === null) {
     return (
       <div className="relative mx-auto mt-10 max-w-md">
         <p className="mb-3 text-sm text-white/55">{t.desktopOnly}</p>
-        <div className="grid grid-cols-2 gap-2 text-left">
-          {DIRECT_DOWNLOADS.map((item) => (
-            <a
-              key={item.filename}
-              href={directAssetUrl(item.filename)}
-              aria-label={t.downloadCircleAria[item.platform]}
-              onClick={() => trackDownload(item)}
-              className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-sm text-white/80 transition-colors hover:bg-white/[0.06]"
+        <div className="space-y-2 text-left">
+          {DOWNLOAD_GROUPS.map((group) => (
+            <div
+              key={group.os}
+              className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
             >
-              <OsIcon item={item} className="h-4 w-4 shrink-0 text-white/60" />
-              {t.formatLabel[item.formatKey]}
-            </a>
+              <p className="mb-2 flex items-center gap-2 text-sm font-medium text-white/80">
+                <OsIcon os={group.os} className="h-4 w-4 text-white/60" />
+                {t.osName[group.os]}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <a
+                    key={item.filename}
+                    href={directAssetUrl(item.filename)}
+                    aria-label={t.downloadAria[item.variant]}
+                    onClick={() => trackDownload(item)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.05] px-2.5 py-1.5 text-xs text-white/70 transition-colors hover:bg-white/[0.1] hover:text-white"
+                  >
+                    {t.formatLabel[item.variant]}
+                    {item.experimental && (
+                      <span className="text-white/35">
+                        {t.experimentalTag}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
         <div className="mt-3 text-sm">{allReleasesLink}</div>
@@ -299,45 +382,90 @@ function DownloadSection({ lang }: { lang: AppLang }) {
     );
   }
 
-  const primary =
-    DIRECT_DOWNLOADS.find((d) => d.platform === (platform ?? "win")) ??
-    DIRECT_DOWNLOADS[0];
-  const others = DIRECT_DOWNLOADS.filter((d) => d !== primary);
+  const primaryGroup =
+    DOWNLOAD_GROUPS.find((g) => g.os === (os ?? "win")) ?? DOWNLOAD_GROUPS[0];
+  const primary = primaryGroup.items[0];
+  const hasPrimaryMenu = primaryGroup.items.length > 1;
+  const otherGroups = DOWNLOAD_GROUPS.filter((g) => g !== primaryGroup);
 
   return (
     <div
       className={`relative mt-10 transition-opacity duration-300 ${
-        platform === undefined ? "opacity-0" : "opacity-100"
+        os === undefined ? "opacity-0" : "opacity-100"
       }`}
     >
-      <a
-        href={directAssetUrl(primary.filename)}
-        aria-label={t.downloadCircleAria[primary.platform]}
-        onClick={() => trackDownload(primary, true)}
-        className="group inline-flex items-center gap-3 rounded-xl bg-leaf-400 py-3.5 pr-5 pl-4 text-base font-semibold text-leaf-950 shadow-[0_10px_40px_-10px] shadow-leaf-400/60 transition-all hover:-translate-y-px hover:bg-leaf-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300"
-      >
-        <OsIcon item={primary} className="h-5 w-5" />
-        {t.downloadFor[primary.platform]}
-        <FaArrowRight
-          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-          aria-hidden
-        />
-      </a>
+      <div className="inline-flex rounded-xl shadow-[0_10px_40px_-10px] shadow-leaf-400/60">
+        <a
+          href={directAssetUrl(primary.filename)}
+          aria-label={t.downloadAria[primary.variant]}
+          onClick={() => trackDownload(primary, true)}
+          className={`group inline-flex items-center gap-3 bg-leaf-400 py-3.5 pr-5 pl-4 text-base font-semibold text-leaf-950 transition-colors hover:bg-leaf-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300 ${
+            hasPrimaryMenu ? "rounded-l-xl" : "rounded-xl"
+          }`}
+        >
+          <OsIcon os={primary.os} className="h-5 w-5" />
+          {t.downloadFor[primary.os]}
+          <FaArrowRight
+            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </a>
+        {hasPrimaryMenu && (
+          <DownloadMenu
+            group={primaryGroup}
+            lang={lang}
+            align="right"
+            onDownload={trackDownload}
+            summaryClassName="flex h-full items-center rounded-r-xl border-l border-leaf-950/15 bg-leaf-400 px-3.5 text-leaf-950 transition-colors group-open/menu:bg-leaf-300 hover:bg-leaf-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300"
+          >
+            <FaChevronDown
+              className="h-3.5 w-3.5 transition-transform group-open/menu:rotate-180"
+              aria-hidden
+            />
+          </DownloadMenu>
+        )}
+      </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm text-white/40">
         <span>{t.alsoAvailableFor}</span>
-        {others.map((item) => (
-          <a
-            key={item.filename}
-            href={directAssetUrl(item.filename)}
-            aria-label={t.downloadCircleAria[item.platform]}
-            onClick={() => trackDownload(item)}
-            className="inline-flex items-center gap-1.5 text-white/65 transition-colors hover:text-white"
-          >
-            <OsIcon item={item} className="h-3.5 w-3.5" />
-            {t.formatShort[item.formatKey]}
-          </a>
-        ))}
+        {otherGroups.map((group) => {
+          const label = (
+            <>
+              <OsIcon os={group.os} className="h-3.5 w-3.5" />
+              {t.osName[group.os]}
+            </>
+          );
+          if (group.items.length > 1) {
+            return (
+              <DownloadMenu
+                key={group.os}
+                group={group}
+                lang={lang}
+                align="center"
+                onDownload={trackDownload}
+                summaryClassName="inline-flex items-center gap-1.5 text-white/65 transition-colors group-open/menu:text-white hover:text-white"
+              >
+                {label}
+                <FaChevronDown
+                  className="h-2.5 w-2.5 transition-transform group-open/menu:rotate-180"
+                  aria-hidden
+                />
+              </DownloadMenu>
+            );
+          }
+          const item = group.items[0];
+          return (
+            <a
+              key={group.os}
+              href={directAssetUrl(item.filename)}
+              aria-label={t.downloadAria[item.variant]}
+              onClick={() => trackDownload(item)}
+              className="inline-flex items-center gap-1.5 text-white/65 transition-colors hover:text-white"
+            >
+              {label}
+            </a>
+          );
+        })}
         <span className="text-white/15">|</span>
         {allReleasesLink}
       </div>
