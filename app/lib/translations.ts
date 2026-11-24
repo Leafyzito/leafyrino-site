@@ -76,6 +76,12 @@ export const translations = {
     bugBody: "Please open an issue on GitHub so it can be tracked and fixed.",
     bugButton: "Open an issue",
 
+    lurkrEyebrow: "Also by me",
+    lurkrTitle: "Lurkr: your Twitch watch history.",
+    lurkrBody:
+      "A browser extension counts the minutes you watch; the site turns them into stats for you and your friends.",
+    lurkrButton: "Try Lurkr",
+
     footerBasedOn: "Based on",
     footerMadeBy: "Made by",
 
@@ -165,6 +171,12 @@ export const translations = {
     bugBody:
       "Abra uma issue no GitHub para que ele possa ser acompanhado e corrigido.",
     bugButton: "Abrir uma issue",
+
+    lurkrEyebrow: "Também feito por mim",
+    lurkrTitle: "Lurkr: seu histórico de Twitch.",
+    lurkrBody:
+      "Uma extensão de navegador conta os minutos que você assiste; o site transforma isso em estatísticas para você e seus amigos.",
+    lurkrButton: "Experimentar o Lurkr",
 
     footerBasedOn: "Baseado no",
     footerMadeBy: "Feito por",

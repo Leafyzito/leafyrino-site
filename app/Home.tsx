@@ -34,6 +34,7 @@ import SuggestionsDialog, {
 
 const GITHUB_URL = "https://github.com/leafyzito/leafyrino";
 const RELEASES_URL = `${GITHUB_URL}/releases`;
+const LURKR_URL = "https://lurkr.leafyzito.dev/?utm_source=leafyrino";
 const LANG_STORAGE_KEY = "leafyrino-lang";
 const NEW_FEATURE_DAYS = 60;
 const PAGE_LOADED_AT = Date.now();
@@ -557,6 +558,42 @@ function FeatureCard({
   );
 }
 
+function LurkrCard({ lang }: { lang: AppLang }) {
+  const t = translations[lang];
+
+  return (
+    <div className="mx-auto mb-8 flex max-w-3xl flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[linear-gradient(135deg,rgba(57,135,229,0.14),rgba(255,255,255,0.02)_60%)] p-5 text-left sm:flex-row sm:items-center sm:gap-5">
+      <Image
+        src="/lurkr-logo.svg"
+        alt=""
+        width={48}
+        height={48}
+        className="h-12 w-12 shrink-0 rounded-xl ring-1 ring-white/10"
+      />
+      <div className="flex-1">
+        <p className="text-xs font-medium text-[#6aa6ee]">{t.lurkrEyebrow}</p>
+        <p className="mt-0.5 font-semibold tracking-tight text-white">
+          {t.lurkrTitle}
+        </p>
+        <p className="mt-0.5 text-sm text-white/50">{t.lurkrBody}</p>
+      </div>
+      <a
+        href={LURKR_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackEvent("lurkr-click")}
+        className="group inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#3987e5] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4f96ea] sm:self-center"
+      >
+        {t.lurkrButton}
+        <FaArrowRight
+          className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+          aria-hidden
+        />
+      </a>
+    </div>
+  );
+}
+
 export default function Home({ features }: { features: Feature[] }) {
   const detectedLang = useDetectedLang();
   const [chosenLang, setChosenLang] = useState<AppLang | null>(null);
@@ -641,6 +678,7 @@ export default function Home({ features }: { features: Feature[] }) {
 
           <div className="relative mx-auto max-w-4xl px-4 pt-16 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-16 lg:pt-28">
             <div className="animate-fade-in">
+              <LurkrCard lang={lang} />
               {latest && (
                 <a
                   href="#features"
