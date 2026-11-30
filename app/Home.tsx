@@ -731,7 +731,7 @@ export default function Home({ features }: { features: Feature[] }) {
             <button
               type="button"
               onClick={openSuggestions}
-              className="mt-auto cursor-pointer rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/5"
+              className="mt-auto cursor-pointer rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white/85"
             >
               {t.ctaButton}
             </button>
