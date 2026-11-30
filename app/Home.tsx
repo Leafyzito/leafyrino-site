@@ -26,6 +26,7 @@ import {
 } from "./lib/direct-downloads";
 import { getPreferredDownloadOs } from "./lib/detect-preferred-platform";
 import { renderFeatureIcon, type Feature } from "./lib/features";
+import ChatWindow from "./ChatWindow";
 import { trackEvent } from "./lib/track";
 import { translations, type AppLang } from "./lib/translations";
 import SuggestionsDialog, {
@@ -79,12 +80,13 @@ function localeFor(lang: AppLang) {
   return lang === "pt" ? "pt-BR" : "en-US";
 }
 
+  // A date-only ISO string parses as UTC midnight, which is the previous day west of UTC
 function formatDate(date: Date | string, lang: AppLang) {
   return new Intl.DateTimeFormat(localeFor(lang), {
     year: "numeric",
     month: "short",
     day: "numeric",
-  }).format(typeof date === "string" ? new Date(date) : date);
+  }).format(typeof date === "string" ? new Date(`${date}T00:00`) : date);
 }
 
 function OsIcon({ os, className }: { os: DownloadOs; className: string }) {
@@ -233,7 +235,7 @@ function DownloadMenu({
 }: {
   group: DownloadGroup;
   lang: AppLang;
-  align: "center" | "right";
+  align: "left" | "right";
   summaryClassName: string;
   onDownload: (item: DirectDownloadItem) => void;
   children: React.ReactNode;
@@ -257,7 +259,7 @@ function DownloadMenu({
       </summary>
       <ul
         className={`absolute top-full z-30 mt-2 w-64 rounded-xl border border-white/10 bg-panel p-1.5 text-left shadow-2xl shadow-black/60 ${
-          align === "right" ? "right-0" : "left-1/2 -translate-x-1/2"
+          align === "right" ? "right-0" : "left-0"
         }`}
       >
         {group.items.map((item) => (
@@ -317,7 +319,7 @@ function DownloadSection({ lang }: { lang: AppLang }) {
 
   const meta = (
     <p
-      className={`mt-5 flex min-h-4 items-center justify-center gap-2 text-xs text-white/40 transition-opacity ${
+      className={`mt-4 flex min-h-4 items-center gap-2 text-xs text-white/40 transition-opacity ${
         lastUpdated ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -344,7 +346,7 @@ function DownloadSection({ lang }: { lang: AppLang }) {
 
   if (os === null) {
     return (
-      <div className="relative mx-auto mt-10 max-w-md">
+      <div className="relative mt-8 max-w-md">
         <p className="mb-3 text-sm text-white/55">{t.desktopOnly}</p>
         <div className="space-y-2 text-left">
           {DOWNLOAD_GROUPS.map((group) => (
@@ -391,16 +393,16 @@ function DownloadSection({ lang }: { lang: AppLang }) {
 
   return (
     <div
-      className={`relative mt-10 transition-opacity duration-300 ${
+      className={`relative mt-8 transition-opacity duration-300 ${
         os === undefined ? "opacity-0" : "opacity-100"
       }`}
     >
-      <div className="inline-flex rounded-xl shadow-[0_10px_40px_-10px] shadow-leaf-400/60">
+      <div className="inline-flex rounded-xl">
         <a
           href={directAssetUrl(primary.filename)}
           aria-label={t.downloadAria[primary.variant]}
           onClick={() => trackDownload(primary, true)}
-          className={`group inline-flex items-center gap-3 bg-leaf-400 py-3.5 pr-5 pl-4 text-base font-semibold text-leaf-950 transition-colors hover:bg-leaf-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300 ${
+          className={`group inline-flex items-center gap-3 bg-white py-3.5 pr-5 pl-4 text-base font-semibold text-ink transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300 ${
             hasPrimaryMenu ? "rounded-l-xl" : "rounded-xl"
           }`}
         >
@@ -417,7 +419,7 @@ function DownloadSection({ lang }: { lang: AppLang }) {
             lang={lang}
             align="right"
             onDownload={trackDownload}
-            summaryClassName="flex h-full items-center rounded-r-xl border-l border-leaf-950/15 bg-leaf-400 px-3.5 text-leaf-950 transition-colors group-open/menu:bg-leaf-300 hover:bg-leaf-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300"
+            summaryClassName="flex h-full items-center rounded-r-xl border-l border-ink/15 bg-white px-3.5 text-ink transition-colors group-open/menu:bg-white/85 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-300"
           >
             <FaChevronDown
               className="h-3.5 w-3.5 transition-transform group-open/menu:rotate-180"
@@ -427,7 +429,7 @@ function DownloadSection({ lang }: { lang: AppLang }) {
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-sm text-white/40">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-white/40">
         <span>{t.alsoAvailableFor}</span>
         {otherGroups.map((group) => {
           const label = (
@@ -442,7 +444,7 @@ function DownloadSection({ lang }: { lang: AppLang }) {
                 key={group.os}
                 group={group}
                 lang={lang}
-                align="center"
+                align="left"
                 onDownload={trackDownload}
                 summaryClassName="inline-flex items-center gap-1.5 text-white/65 transition-colors group-open/menu:text-white hover:text-white"
               >
@@ -516,7 +518,7 @@ function FeatureText({ feature, lang }: { feature: Feature; lang: AppLang }) {
   );
 }
 
-function FeatureCard({
+function FeatureRow({
   feature,
   lang,
   isNew,
@@ -525,31 +527,29 @@ function FeatureCard({
   lang: AppLang;
   isNew: boolean;
 }) {
-  const t = translations[lang];
   const tooltip = feature.tooltip?.[lang];
 
   return (
-    <li className="flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors hover:border-leaf-400/25 hover:bg-white/[0.035]">
-      <div className="mb-4 flex items-start justify-between">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-leaf-400/10 text-leaf-300 ring-1 ring-leaf-400/20 ring-inset">
-          {renderFeatureIcon(feature, "h-[18px] w-[18px]")}
-        </span>
-        {isNew && (
-          <span className="rounded-full bg-leaf-400/15 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-leaf-300 uppercase">
-            {t.newBadge}
-          </span>
+    <li className="flex gap-3 border-t border-white/[0.07] py-3">
+      <span className="flex h-6 w-4 shrink-0 items-center justify-center text-white/40">
+        {renderFeatureIcon(feature, "h-3.5 w-3.5")}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[15px] leading-6 font-medium text-white/90">
+          <FeatureText feature={feature} lang={lang} />
+        </p>
+        {tooltip && (
+          <p className="mt-0.5 text-[13px] leading-snug text-white/45">
+            {tooltip}
+          </p>
         )}
       </div>
-      <p className="text-[15px] leading-snug font-medium text-white/90">
-        <FeatureText feature={feature} lang={lang} />
-      </p>
-      {tooltip && (
-        <p className="mt-2 text-[13px] leading-snug text-white/45">{tooltip}</p>
-      )}
       {feature.date && (
         <time
           dateTime={feature.date}
-          className="mt-auto pt-4 text-xs text-white/30"
+          className={`shrink-0 font-mono text-xs leading-6 ${
+            isNew ? "text-leaf-300" : "text-white/35"
+          }`}
         >
           {formatDate(feature.date, lang)}
         </time>
@@ -558,39 +558,41 @@ function FeatureCard({
   );
 }
 
-function LurkrCard({ lang }: { lang: AppLang }) {
+function PromoBanner({ lang }: { lang: AppLang }) {
   const t = translations[lang];
 
   return (
-    <div className="mx-auto mb-8 flex max-w-3xl flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[linear-gradient(135deg,rgba(57,135,229,0.14),rgba(255,255,255,0.02)_60%)] p-5 text-left sm:flex-row sm:items-center sm:gap-5">
-      <Image
-        src="/lurkr-logo.svg"
-        alt=""
-        width={48}
-        height={48}
-        className="h-12 w-12 shrink-0 rounded-xl ring-1 ring-white/10"
-      />
-      <div className="flex-1">
-        <p className="text-xs font-medium text-[#6aa6ee]">{t.lurkrEyebrow}</p>
-        <p className="mt-0.5 font-semibold tracking-tight text-white">
-          {t.lurkrTitle}
-        </p>
-        <p className="mt-0.5 text-sm text-white/50">{t.lurkrBody}</p>
-      </div>
-      <a
-        href={LURKR_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => trackEvent("lurkr-click")}
-        className="group inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#3987e5] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4f96ea] sm:self-center"
-      >
-        {t.lurkrButton}
-        <FaArrowRight
-          className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-          aria-hidden
+    <aside
+      aria-label={t.lurkrEyebrow}
+      className="border-b border-[#3987e5]/30 bg-[color-mix(in_srgb,#3987e5_14%,var(--color-ink))] text-sm"
+    >
+      <div className="mx-auto flex min-h-11 max-w-[82.5rem] items-center gap-2.5 px-4 py-2 sm:px-6">
+        <Image
+          src="/lurkr-logo.svg"
+          alt=""
+          width={28}
+          height={28}
+          className="h-7 w-7 shrink-0 rounded-md"
         />
-      </a>
-    </div>
+        <p className="min-w-0 flex-1 truncate text-white/60">
+          <b className="font-semibold text-white">{t.lurkrTitle}</b>{" "}
+          <span className="max-md:hidden">{t.lurkrBody}</span>
+        </p>
+        <a
+          href={LURKR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("lurkr-click")}
+          className="group inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#8dbcf3] transition-colors hover:text-white"
+        >
+          {t.lurkrButton}
+          <FaArrowRight
+            className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </a>
+      </div>
+    </aside>
   );
 }
 
@@ -623,12 +625,11 @@ export default function Home({ features }: { features: Feature[] }) {
     PAGE_LOADED_AT - new Date(feature.date).getTime() <
       NEW_FEATURE_DAYS * 86_400_000;
 
-  const latest = features[0];
-
   return (
     <div className="min-h-screen font-sans text-white/70 antialiased">
+      <PromoBanner lang={lang} />
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink/75 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto max-w-[82.5rem] px-4 sm:px-6 flex h-14 items-center justify-between">
           <a href="#" className="flex items-center gap-2.5">
             <Image
               src="/leafyrino-logo.png"
@@ -642,7 +643,7 @@ export default function Home({ features }: { features: Feature[] }) {
               Leafyrino
             </span>
           </a>
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav className="flex items-center gap-2 max-sm:-mr-[7px] sm:gap-3">
             <LangSwitch lang={lang} onChange={changeLang} />
             <a
               href={GITHUB_URL}
@@ -666,65 +667,52 @@ export default function Home({ features }: { features: Feature[] }) {
       </header>
 
       <main>
-        <section className="relative">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_65%_at_50%_0%,rgba(95,145,96,0.2),transparent_70%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)] bg-[size:24px_24px]"
-            aria-hidden
-          />
-
-          <div className="relative mx-auto max-w-4xl px-4 pt-16 pb-14 text-center sm:px-6 sm:pt-24 sm:pb-16 lg:pt-28">
-            <div className="animate-fade-in">
-              <LurkrCard lang={lang} />
-              {latest && (
-                <a
-                  href="#features"
-                  className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pr-3 pl-1 text-sm text-white/70 transition-colors hover:border-white/20 hover:text-white"
-                >
-                  <span className="shrink-0 rounded-full bg-leaf-400/15 px-2 py-0.5 text-xs font-semibold text-leaf-300">
-                    {t.newPill}
-                  </span>
-                  <span className="truncate">{latest.text[lang]}</span>
-                  <FaArrowRight
-                    className="h-3 w-3 shrink-0 opacity-50"
-                    aria-hidden
-                  />
-                </a>
-              )}
-
-              <h1 className="text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-white sm:text-6xl lg:text-7xl">
-                {t.heroTitleLead}{" "}
-                <span className="block text-leaf-300">{t.heroTitleAccent}</span>
-              </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-balance text-white/55 sm:text-lg">
-                {t.heroSubtitle}
-              </p>
-
-              <DownloadSection lang={lang} />
-            </div>
+        <section className="mx-auto max-w-[82.5rem] px-4 sm:px-6 grid items-center gap-12 py-16 lg:grid-cols-[5fr_7fr] lg:py-20">
+          <div>
+            <h1 className="text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-white sm:text-6xl">
+              {t.heroTitleLead}{" "}
+              <span className="text-leaf-300">{t.heroTitleAccent}</span>
+            </h1>
+            <p className="mt-4 max-w-[40ch] text-lg leading-relaxed text-white/55">
+              {t.heroSubtitle}
+            </p>
+            <DownloadSection lang={lang} />
           </div>
+          <ChatWindow live className="[--cw-height:440px] lg:[--cw-height:520px]" />
         </section>
 
-        <section
-          id="features"
-          className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24 sm:px-6"
-        >
-          <div className="mx-auto mb-8 max-w-2xl text-center">
-            <p className="mb-2 text-sm font-medium text-leaf-400">
-              {t.featuresEyebrow}
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              {t.title}
-            </h2>
-            <p className="mt-3 text-white/50">{t.featuresSubtitle}</p>
-          </div>
+        <section id="features" className="mx-auto max-w-[82.5rem] px-4 sm:px-6 scroll-mt-20 pt-16 pb-8">
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            {t.keyFeaturesTitle}
+          </h2>
+          <p className="mt-2 text-white/55">{t.featuresSubtitle}</p>
 
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {t.keyFeatures.map((k, i) => (
+            <div
+              key={k.snippet}
+              className="grid items-center gap-6 border-b border-white/[0.07] py-12 md:grid-cols-[5fr_6fr] md:gap-16 md:py-16"
+            >
+              <div className={i % 2 ? "md:order-2" : ""}>
+                <h3 className="mb-3 text-2xl font-semibold tracking-tight text-white">
+                  {k.title}
+                </h3>
+                <p className="max-w-[42ch] leading-relaxed">{k.body}</p>
+                <p className="mt-4 font-mono text-[13px] text-white/40">
+                  {t.since} {formatDate(k.date, lang)}
+                </p>
+              </div>
+              <ChatWindow snippet={k.snippet} />
+            </div>
+          ))}
+        </section>
+
+        <section className="mx-auto max-w-[82.5rem] px-4 sm:px-6 py-16">
+          <h2 className="mb-5 text-2xl font-semibold tracking-tight text-white">
+            {t.everythingElseTitle}
+          </h2>
+          <ul className="grid gap-x-12 md:grid-cols-2">
             {features.map((feature, index) => (
-              <FeatureCard
+              <FeatureRow
                 key={index}
                 feature={feature}
                 lang={lang}
@@ -734,12 +722,12 @@ export default function Home({ features }: { features: Feature[] }) {
           </ul>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-3 px-4 pb-24 sm:px-6 md:grid-cols-2">
-          <div className="flex flex-col items-start rounded-2xl border border-white/[0.07] bg-[linear-gradient(135deg,rgba(95,145,96,0.14),rgba(255,255,255,0.02)_60%)] p-6 sm:p-8">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+        <section className="mx-auto max-w-[82.5rem] px-4 sm:px-6 grid gap-4 pb-24 md:grid-cols-2">
+          <div className="flex flex-col items-start rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-8">
+            <h2 className="text-lg font-semibold tracking-tight text-white">
               {t.ctaTitle}
             </h2>
-            <p className="mt-1 mb-6 text-white/50">{t.ctaBody}</p>
+            <p className="mt-1 mb-6">{t.ctaBody}</p>
             <button
               type="button"
               onClick={openSuggestions}
@@ -749,11 +737,11 @@ export default function Home({ features }: { features: Feature[] }) {
             </button>
           </div>
 
-          <div className="flex flex-col items-start rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 sm:p-8">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+          <div className="flex flex-col items-start rounded-2xl border border-white/[0.07] bg-panel p-6 sm:p-8">
+            <h2 className="text-lg font-semibold tracking-tight text-white">
               {t.bugTitle}
             </h2>
-            <p className="mt-1 mb-6 text-white/50">{t.bugBody}</p>
+            <p className="mt-1 mb-6">{t.bugBody}</p>
             <a
               href={`${GITHUB_URL}/issues/new/choose`}
               target="_blank"
@@ -773,7 +761,7 @@ export default function Home({ features }: { features: Feature[] }) {
       </main>
 
       <footer className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-sm text-white/40 sm:px-6">
+        <div className="mx-auto max-w-[82.5rem] px-4 sm:px-6 flex items-center justify-between gap-4 py-6 text-sm text-white/40">
           <p>
             {t.footerBasedOn}{" "}
             <a
@@ -800,7 +788,7 @@ export default function Home({ features }: { features: Feature[] }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/55 transition-colors hover:bg-white/5 hover:text-white"
+            className="-mr-[7px] flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/55 transition-colors hover:bg-white/5 hover:text-white"
           >
             <FaGithub className="h-[18px] w-[18px]" aria-hidden />
           </a>

@@ -1,0 +1,352 @@
+/* Recreated Leafyrino window. Values come from the app source with default
+   settings and the "Dark" theme (leafyzito/leafyrino resources/themes/Dark.json). */
+
+.cw {
+  --cw-window: #111111;
+  --cw-bg: #191919;
+  --cw-header: #2e2e2e;
+  --cw-header-border: #383838;
+  --cw-header-focus: #444444;
+  --cw-header-focus-border: #464646;
+  --cw-header-focus-text: #84c1ff;
+  --cw-tab: #252525;
+  --cw-tab-text: #aaaaaa;
+  --cw-tab-sel: #555555;
+  --cw-tab-line: #444444;
+  --cw-accent: #00aeef;
+  --cw-highlight-line: #ee6166;
+  --cw-mention: rgb(127 63 73 / 0.5);
+  --cw-system: #8c7f7f;
+  --cw-link: #4286f4;
+  --cw-input: #242424;
+  --cw-placeholder: #5d5555;
+  --cw-height: 460px;
+
+  container-type: inline-size;
+  overflow: hidden;
+  overflow-anchor: none;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  background: var(--cw-window);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  color: #fff;
+  font: 13.33px/1.4 "Segoe UI", Inter, system-ui, sans-serif;
+  text-align: left;
+}
+
+.cw img {
+  display: inline-block;
+}
+
+.cw-top {
+  display: flex;
+  align-items: stretch;
+}
+
+.cw-tabs {
+  display: flex;
+  gap: 1px;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: 4px;
+}
+
+.cw-tab {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--cw-tab);
+  box-shadow: inset 0 1px 0 var(--tc, var(--cw-tab-line));
+  color: var(--cw-tab-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cw-tab.is-sel {
+  background: var(--cw-tab-sel);
+  box-shadow: inset 0 2px 0 var(--cw-accent);
+  color: #fff;
+}
+
+.cw-tab.is-hl {
+  box-shadow: inset 0 1px 0 var(--cw-highlight-line);
+  color: #eeeeee;
+}
+
+.cw-tab.is-add {
+  padding: 0 10px;
+  background: none;
+  box-shadow: none;
+}
+
+.cw-winbtns {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  color: var(--cw-tab-text);
+  font-size: 12px;
+}
+
+.cw-winbtns .cw-ico {
+  margin: 0 8px;
+}
+
+.cw-winbtns span {
+  width: 40px;
+  text-align: center;
+}
+
+.cw-ico {
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+}
+
+.cw-splits {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1px;
+  height: var(--cw-height);
+}
+
+.cw-split {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--cw-bg);
+}
+
+.cw-head {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding-left: 6px;
+  border: 1px solid var(--cw-header-border);
+  border-bottom: 0;
+  background: var(--cw-header);
+}
+
+.cw-head.is-focus {
+  border-color: var(--cw-header-focus-border);
+  background: var(--cw-header-focus);
+}
+
+.cw-title {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 8px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-head.is-focus .cw-title {
+  color: var(--cw-header-focus-text);
+}
+
+.cw-btns {
+  display: flex;
+  align-items: center;
+}
+
+.cw-btns .cw-ico {
+  margin: 0 6px;
+}
+
+.cw-kebab,
+.cw-plus {
+  width: 22px;
+  color: var(--cw-tab-text);
+  text-align: center;
+}
+
+.cw-plus {
+  width: 16px;
+  margin-right: 4px;
+  font-size: 15px;
+}
+
+.cw-banner {
+  position: relative;
+  padding: 4px 8px 7px;
+  border: 1px solid var(--cw-header-border);
+  border-top: 0;
+  background: var(--cw-header);
+}
+
+.cw-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 12px;
+}
+
+.cw-banner-ico {
+  width: 15px;
+  height: 15px;
+  opacity: 0.55;
+}
+
+.cw-banner-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-banner-x {
+  width: 15px;
+  height: 15px;
+  margin-left: 4px;
+  opacity: 0.6;
+}
+
+.cw-poll-title {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cw-poll-sum {
+  margin-top: 1px;
+  font-size: 12px;
+}
+
+.cw-dim {
+  color: rgb(255 255 255 / 0.55);
+}
+
+.cw-poll-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: 3px;
+  background: rgb(56 56 56 / 0.31);
+}
+
+.cw-chat {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  contain: layout paint;
+}
+
+.cw-msgs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.cw-msg {
+  padding: 3px 8px;
+  overflow-wrap: anywhere;
+  transition: opacity 0.25s;
+}
+
+.cw-msgs .cw-msg:last-child {
+  animation: cw-in 0.18s ease-out;
+}
+
+@keyframes cw-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.cw-msg.is-hl {
+  background: var(--cw-mention);
+}
+
+.cw-ts {
+  margin-right: 5px;
+  color: var(--cw-system);
+}
+
+.cw-user {
+  color: var(--cw-system);
+  font-weight: 600;
+}
+
+.cw-sys {
+  color: var(--cw-system);
+}
+
+.cw-link {
+  color: var(--cw-link);
+}
+
+.cw-badge {
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  vertical-align: -4px;
+}
+
+.cw-emote {
+  width: auto;
+  height: 28px;
+  vertical-align: -8px;
+}
+
+.cw-input {
+  padding: 7px 8px;
+  border-top: 1px solid var(--cw-window);
+  background: var(--cw-input);
+  color: var(--cw-placeholder);
+}
+
+.cw .is-dim {
+  opacity: 0.22;
+}
+
+@container (max-width: 620px) {
+  .cw-splits {
+    grid-template-columns: 1fr;
+  }
+  .cw-split.cw-yt {
+    display: none;
+  }
+  .cw-tab:nth-child(n + 4) {
+    display: none;
+  }
+  .cw-winbtns span {
+    width: 28px;
+  }
+}
+
+.cw-snip .cw-splits {
+  grid-template-columns: 1fr;
+  height: auto;
+}
+
+.cw-snip .cw-split.cw-yt {
+  display: flex;
+}
+
+.cw-snip .cw-chat {
+  flex: none;
+}
+
+.cw-snip .cw-msgs {
+  position: static;
+  padding: 2px 0 6px;
+}
+
+/* A snippet whose messages change keeps one height, so the page never shifts */
+.cw-snip .cw-chat.is-fixed {
+  height: 116px;
+}
+
+.cw-snip .is-fixed .cw-msgs {
+  position: absolute;
+  padding: 0 0 6px;
+}
