@@ -1,6 +1,3 @@
-const DISCORD_WEBHOOK_URL =
-  "https://discord.com/api/webhooks/1524146191229648966/LZ7PC3kBn9Tdx8p-Xk-nee84kd-VWdGdhsNUjwepapoXr5MVh_ulV9llM4Y7VJ0GV8Qe";
-
 const DISCORD_WEBHOOK_USERNAME = "Leafyrino Suggestions";
 const DISCORD_EMBED_COLOR = 0x34d399; // green
 const DISCORD_EMBED_FOOTER_TEXT = "leafyrino.leafyzito.com";
@@ -15,6 +12,14 @@ type SuggestionPayload = {
 };
 
 export async function POST(request: Request) {
+  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+  if (!webhookUrl) {
+    return Response.json(
+      { error: "Suggestions are not configured." },
+      { status: 500 }
+    );
+  }
+
   try {
     const payload = (await request.json()) as SuggestionPayload;
     const title = typeof payload.title === "string" ? payload.title.trim() : "";
@@ -34,7 +39,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const discordResponse = await fetch(DISCORD_WEBHOOK_URL, {
+    const discordResponse = await fetch(webhookUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
