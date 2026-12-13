@@ -9,7 +9,6 @@ export const translations = {
     heroTitleAccent: "with a little extra.",
     heroSubtitle:
       "A Chatterino fork that brings together my favorite features from other forks, plus a few of my own.",
-    newPill: "New",
 
     downloadFor: {
       mac: "Download for macOS",
@@ -64,10 +63,16 @@ export const translations = {
     } as const,
     experimentalTag: "experimental",
 
-    featuresEyebrow: "What's different",
-    title: "Unique features",
-    featuresSubtitle: "Everything Chatterino does, plus all of this.",
-    newBadge: "New",
+    keyFeaturesTitle: "Key features",
+    featuresSubtitle: "Everything Chatterino does, plus these.",
+    keyFeatures: [
+      { snippet: "youtube", title: "YouTube chat, next to Twitch", body: "Open a YouTube live chat as a split, in the same tab as your Twitch chats. Read only, so you watch both without switching windows." },
+      { snippet: "poll", title: "Polls you can click", body: "Polls, predictions and pinned messages show up as banners at the top of the split. Vote from there." },
+      { snippet: "tabs", title: "Tabs that tell you where to look", body: "Give each tab its own color. When someone mentions you, the tab takes the color of that highlight." },
+      { snippet: "color", title: "A new color every message", body: "Cycle your chat color after each message, in order or at random, from the colors you pick." },
+      { snippet: "cmds", title: "Potatbotat and Supibot, built in", body: "Run their commands straight from the input box, with replies in chat like any other message." },
+    ],
+    everythingElseTitle: "Everything else",
 
     ctaTitle: "Got an idea for Leafyrino?",
     ctaBody: "Suggestions go straight to the developer.",
@@ -104,7 +109,6 @@ export const translations = {
     heroTitleAccent: "com um algo a mais.",
     heroSubtitle:
       "Um fork do Chatterino que junta minhas features favoritas de outros forks, e mais algumas minhas.",
-    newPill: "Novo",
 
     downloadFor: {
       mac: "Baixar para macOS",
@@ -159,10 +163,16 @@ export const translations = {
     } as const,
     experimentalTag: "experimental",
 
-    featuresEyebrow: "O que muda",
-    title: "Features únicas",
-    featuresSubtitle: "Tudo que o Chatterino faz, e mais tudo isso.",
-    newBadge: "Novo",
+    keyFeaturesTitle: "Principais features",
+    featuresSubtitle: "Tudo que o Chatterino faz, e mais isso.",
+    keyFeatures: [
+      { snippet: "youtube", title: "Chat do YouTube do lado da Twitch", body: "Abra o chat de uma live do YouTube como um split, na mesma aba dos seus chats da Twitch. Só leitura, pra acompanhar os dois sem trocar de janela." },
+      { snippet: "poll", title: "Enquetes que dá pra clicar", body: "Enquetes, palpites e mensagens fixadas aparecem como banners no topo do split. Vote por ali mesmo." },
+      { snippet: "tabs", title: "Abas que mostram onde olhar", body: "Dê uma cor pra cada aba. Quando alguém te menciona, a aba fica com a cor daquele destaque." },
+      { snippet: "color", title: "Uma cor nova a cada mensagem", body: "Troque a cor do seu nome depois de cada mensagem, em ordem ou aleatória, entre as cores que você escolher." },
+      { snippet: "cmds", title: "Potatbotat e Supibot integrados", body: "Rode os comandos deles direto da caixa de mensagem, com as respostas no chat como qualquer outra mensagem." },
+    ],
+    everythingElseTitle: "Todo o resto",
 
     ctaTitle: "Tem uma ideia para o Leafyrino?",
     ctaBody: "As sugestões vão direto para o desenvolvedor.",
