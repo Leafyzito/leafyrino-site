@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- dozens of 18–28px sprites; next/image adds nothing here */
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   COLOR_CYCLE,
   COLOR_CYCLE_START,
@@ -92,7 +92,7 @@ function Message({ m }: { m: ChatMessage }) {
 
 function Tabs() {
   return (
-    <div className="cw-top">
+    <div className="cw-top" aria-hidden>
       <div className="cw-tabs">
         <div className="cw-tab is-sel">forsen + ludwig</div>
         <div className="cw-tab is-hl">nymn</div>
@@ -116,7 +116,7 @@ function Tabs() {
 
 function SplitHeader({ title, youtube }: { title: string; youtube?: boolean }) {
   return (
-    <div className={`cw-head${youtube ? "" : " is-focus"}`}>
+    <div className={`cw-head${youtube ? "" : " is-focus"}`} aria-hidden>
       {!youtube && <Icon name="followDisabled-darkMode" />}
       <span className="cw-title">{title}</span>
       <span className="cw-btns">
@@ -135,25 +135,143 @@ function SplitHeader({ title, youtube }: { title: string; youtube?: boolean }) {
   );
 }
 
-function PollBanner() {
+const POLL_TITLE = "Will he finish the run today?";
+const POLL_CHOICES = [
+  { title: "Yes", votes: 1464, color: "#4ade80" },
+  { title: "No", votes: 936, color: "#139a48" },
+];
+
+function Poll({ anchor }: { anchor: string }) {
+  const id = useId();
+  const firstChoice = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const [votes, setVotes] = useState(() => POLL_CHOICES.map((c) => c.votes));
+  const [selected, setSelected] = useState<number | null>(null);
+  const [voting, setVoting] = useState(false);
+  const [myVote, setMyVote] = useState<number | null>(null);
+
+  const total = votes.reduce((a, b) => a + b, 0);
+  const max = Math.max(...votes);
+  const leader = votes.indexOf(max);
+  const voted = myVote !== null;
+
+  const vote = () => {
+    if (selected === null) return;
+    // the rows and this button turn disabled, which would drop focus out of the dialog
+    closeButton.current?.focus();
+    setVoting(true);
+    setTimeout(() => {
+      setVotes((v) => v.map((n, i) => (i === selected ? n + 1 : n)));
+      setMyVote(selected);
+      setVoting(false);
+    }, 400);
+  };
+
   return (
-    <div className="cw-banner">
-      <div className="cw-banner-head">
-        <Icon name="poll-darkMode" className="cw-banner-ico" />
-        <span className="cw-banner-label">Poll by forsen · 1m ago</span>
-        <span>2:14 left</span>
-        <Icon name="cancel" className="cw-banner-x" />
-      </div>
-      <div className="cw-poll-title">Will he finish the run today?</div>
-      <div className="cw-poll-sum">
-        <span className="cw-dim">Leading:</span>{" "}
-        <b style={{ color: "#4ade80" }}>Yes</b> 61% (2.4k votes)
-      </div>
-      <div className="cw-poll-bar">
-        <i style={{ width: "61%", background: "#4ade80" }} />
-        <i style={{ width: "39%", background: "#139a48" }} />
-      </div>
-    </div>
+    <>
+      <button type="button" className="cw-banner" popoverTarget={id}>
+        <span className="cw-banner-head">
+          <Icon name="poll-darkMode" className="cw-banner-ico" />
+          <span className="cw-banner-label">Poll by forsen · 1m ago</span>
+          <span>2:14 left</span>
+          <Icon name="cancel" className="cw-banner-x" />
+        </span>
+        <span className="cw-poll-title">{POLL_TITLE}</span>
+        <span className="cw-poll-sum">
+          <span className="cw-dim">Leading:</span>{" "}
+          <b style={{ color: POLL_CHOICES[leader].color }}>{POLL_CHOICES[leader].title}</b>{" "}
+          {Math.round((max * 100) / total)}% ({(total / 1000).toFixed(1)}k votes)
+        </span>
+        <span className="cw-poll-bar">
+          {POLL_CHOICES.map((c, i) => (
+            <i key={c.title} style={{ width: `${(votes[i] * 100) / total}%`, background: c.color }} />
+          ))}
+        </span>
+      </button>
+
+      <dialog
+        id={id}
+        popover="auto"
+        className="cw-pd"
+        aria-labelledby={`${id}t`}
+        style={{ positionAnchor: anchor } as React.CSSProperties}
+        onToggle={(e) => {
+          if (e.newState === "open") (voted ? closeButton : firstChoice).current?.focus();
+        }}
+      >
+        <div className="cw-pd-head">
+          <div className="cw-pd-headtext">
+            <h2 id={`${id}t`} className="cw-pd-title">Poll</h2>
+            <div className="cw-pd-sub">
+              #forsen • <b>active</b>
+            </div>
+          </div>
+          <Icon name="pinDisabled-darkMode" className="cw-pd-pin" />
+          <button
+            ref={closeButton}
+            type="button"
+            className="cw-pd-x"
+            popoverTarget={id}
+            popoverTargetAction="hide"
+            aria-label="Close"
+          >
+            <Icon name="cancel" className="cw-pd-x-ico" />
+          </button>
+        </div>
+        <div className="cw-pd-sep" />
+
+        <div className="cw-pd-body">
+          <div className="cw-pd-card cw-pd-q">
+            <div className="cw-pd-qtitle">{POLL_TITLE}</div>
+            <div className="cw-pd-muted">Ending in 2:14</div>
+          </div>
+
+          <div className="cw-pd-card cw-pd-opts">
+            {POLL_CHOICES.map((c, i) => {
+              const winner = total > 0 && votes[i] === max;
+              const mine = myVote === i;
+              const outline = selected === i && !voted ? "#fff" : selected !== i && !mine && winner ? "#22c55e" : undefined;
+              return (
+                <button
+                  key={c.title}
+                  ref={i === 0 ? firstChoice : undefined}
+                  type="button"
+                  className="cw-pd-opt"
+                  aria-pressed={selected === i}
+                  disabled={voted || voting}
+                  onClick={() => setSelected(i)}
+                  style={{ "--p": votes[i] / total, "--outline": outline } as React.CSSProperties}
+                >
+                  <i className="cw-pd-fill" />
+                  <i
+                    className="cw-pd-pill"
+                    style={{ background: winner ? "#22c55e" : mine ? "#fff" : undefined }}
+                  />
+                  <span className="cw-pd-name">{c.title}</span>
+                  <span className="cw-pd-count">{votes[i].toLocaleString("en-US")}</span>
+                  <span className="cw-pd-votes">VOTES</span>
+                  <span className="cw-pd-pct" style={{ color: winner && !mine ? "#22c55e" : undefined }}>
+                    {Math.trunc((votes[i] * 100) / total)}%
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="cw-pd-card cw-pd-bottom">
+            <div className="cw-pd-section">{voted ? "Vote Submitted" : "Cast Vote"}</div>
+            <button
+              type="button"
+              className="cw-pd-primary"
+              disabled={selected === null || voted || voting}
+              onClick={vote}
+            >
+              {voting ? "Voting..." : voted ? "Already voted" : "Vote"}
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -165,7 +283,7 @@ function Chat({
   fixed?: boolean;
 }) {
   return (
-    <div className={`cw-chat${fixed ? " is-fixed" : ""}`}>
+    <div className={`cw-chat${fixed ? " is-fixed" : ""}`} aria-hidden>
       <div className="cw-msgs">
         {messages.map((m) => (
           <Message key={m.id} m={m} />
@@ -236,6 +354,8 @@ export default function ChatWindow({
   const twitch = useLiveFeed(Object.values(TWITCH), TWITCH_LIVE, 1400, live && !snippet);
   const youtube = useLiveFeed(YOUTUBE, YOUTUBE_LIVE, 3900, live && !snippet);
   const colorDemo = useLiveFeed(SNIPPETS.color.messages, COLOR_LIVE, 2200, snippet === "color", COLOR_DEMO_MAX);
+  const anchor = `--cw${useId().replace(/\W/g, "")}`;
+  const anchorStyle = { anchorName: anchor } as React.CSSProperties;
 
   const youtubeSplit = (
     <section className="cw-split cw-yt">
@@ -246,7 +366,7 @@ export default function ChatWindow({
 
   if (snippet === "youtube") {
     return (
-      <div className={`cw cw-snip ${className}`} aria-hidden>
+      <div className={`cw cw-snip ${className}`} style={anchorStyle}>
         <div className="cw-splits">{youtubeSplit}</div>
       </div>
     );
@@ -255,12 +375,12 @@ export default function ChatWindow({
   if (snippet) {
     const s = SNIPPETS[snippet];
     return (
-      <div className={`cw cw-snip ${className}`} aria-hidden>
+      <div className={`cw cw-snip ${className}`} style={anchorStyle}>
         {s.tabs && <Tabs />}
         <div className="cw-splits">
           <section className="cw-split">
             <SplitHeader title="forsen (live)" />
-            {s.poll && <PollBanner />}
+            {s.poll && <Poll anchor={anchor} />}
             {snippet === "color" ? (
               <Chat messages={colorDemo} fixed />
             ) : (
@@ -273,14 +393,14 @@ export default function ChatWindow({
   }
 
   return (
-    <div className={`cw ${className}`} aria-hidden>
+    <div className={`cw ${className}`} style={anchorStyle}>
       <Tabs />
       <div className="cw-splits">
         <section className="cw-split">
           <SplitHeader title="forsen (live)" />
-          <PollBanner />
+          <Poll anchor={anchor} />
           <Chat messages={twitch} />
-          <div className="cw-input">Send a message...</div>
+          <div className="cw-input" aria-hidden>Send a message...</div>
         </section>
         {youtubeSplit}
       </div>
