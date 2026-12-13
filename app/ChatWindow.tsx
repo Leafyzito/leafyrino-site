@@ -137,14 +137,20 @@ function SplitHeader({ title, youtube }: { title: string; youtube?: boolean }) {
 
 const POLL_TITLE = "Will he finish the run today?";
 const POLL_CHOICES = [
-  { title: "Yes", votes: 1464, color: "#4ade80" },
-  { title: "No", votes: 936, color: "#139a48" },
+  { title: "Yes", votes: 22, color: "#4ade80" },
+  { title: "No", votes: 18, color: "#139a48" },
 ];
+
+// rounds down like the app, in both the banner and the dialog
+const percent = (votes: number, total: number) => Math.trunc((votes * 100) / total);
 
 function Poll({ anchor }: { anchor: string }) {
   const id = useId();
   const firstChoice = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [votes, setVotes] = useState(() => POLL_CHOICES.map((c) => c.votes));
   const [selected, setSelected] = useState<number | null>(null);
   const [voting, setVoting] = useState(false);
@@ -154,6 +160,18 @@ function Poll({ anchor }: { anchor: string }) {
   const max = Math.max(...votes);
   const leader = votes.indexOf(max);
   const voted = myVote !== null;
+
+  // it stays on screen while the page scrolls, so close it once its window has scrolled away
+  useEffect(() => {
+    if (!open) return;
+    const onScroll = () => {
+      const box = dialog.current?.getBoundingClientRect();
+      const win = dialog.current?.closest(".cw")?.getBoundingClientRect();
+      if (box && win && (win.bottom < (box.top + box.bottom) / 2 || win.top > box.bottom)) dialog.current?.hidePopover();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
 
   const vote = () => {
     if (selected === null) return;
@@ -169,33 +187,39 @@ function Poll({ anchor }: { anchor: string }) {
 
   return (
     <>
-      <button type="button" className="cw-banner" popoverTarget={id}>
-        <span className="cw-banner-head">
-          <Icon name="poll-darkMode" className="cw-banner-ico" />
-          <span className="cw-banner-label">Poll by forsen · 1m ago</span>
-          <span>2:14 left</span>
-          <Icon name="cancel" className="cw-banner-x" />
-        </span>
-        <span className="cw-poll-title">{POLL_TITLE}</span>
-        <span className="cw-poll-sum">
-          <span className="cw-dim">Leading:</span>{" "}
-          <b style={{ color: POLL_CHOICES[leader].color }}>{POLL_CHOICES[leader].title}</b>{" "}
-          {Math.round((max * 100) / total)}% ({(total / 1000).toFixed(1)}k votes)
-        </span>
-        <span className="cw-poll-bar">
-          {POLL_CHOICES.map((c, i) => (
-            <i key={c.title} style={{ width: `${(votes[i] * 100) / total}%`, background: c.color }} />
-          ))}
-        </span>
-      </button>
+      <div className={`cw-banner${dismissed ? " is-dismissed" : ""}`}>
+        <button type="button" className="cw-banner-open" popoverTarget={id}>
+          <span className="cw-banner-head">
+            <Icon name="poll-darkMode" className="cw-banner-ico" />
+            <span className="cw-banner-label">Poll by forsen · 1m ago</span>
+            <span>2:14 left</span>
+          </span>
+          <span className="cw-poll-title">{POLL_TITLE}</span>
+          <span className="cw-poll-sum">
+            <span className="cw-dim">Leading:</span>{" "}
+            <b style={{ color: POLL_CHOICES[leader].color }}>{POLL_CHOICES[leader].title}</b>{" "}
+            {percent(max, total)}% ({max} votes)
+          </span>
+          <span className="cw-poll-bar">
+            {POLL_CHOICES.map((c, i) => (
+              <i key={c.title} style={{ width: `${(votes[i] * 100) / total}%`, background: c.color }} />
+            ))}
+          </span>
+        </button>
+        <button type="button" className="cw-banner-x" aria-label="Dismiss poll" onClick={() => setDismissed(true)}>
+          <Icon name="cancel" className="cw-banner-x-ico" />
+        </button>
+      </div>
 
       <dialog
+        ref={dialog}
         id={id}
         popover="auto"
         className="cw-pd"
         aria-labelledby={`${id}t`}
         style={{ positionAnchor: anchor } as React.CSSProperties}
         onToggle={(e) => {
+          setOpen(e.newState === "open");
           if (e.newState === "open") (voted ? closeButton : firstChoice).current?.focus();
         }}
       >
@@ -251,7 +275,7 @@ function Poll({ anchor }: { anchor: string }) {
                   <span className="cw-pd-count">{votes[i].toLocaleString("en-US")}</span>
                   <span className="cw-pd-votes">VOTES</span>
                   <span className="cw-pd-pct" style={{ color: winner && !mine ? "#22c55e" : undefined }}>
-                    {Math.trunc((votes[i] * 100) / total)}%
+                    {percent(votes[i], total)}%
                   </span>
                 </button>
               );

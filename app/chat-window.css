@@ -169,19 +169,29 @@
 
 .cw-banner {
   position: relative;
-  display: block;
-  width: 100%;
-  padding: 4px 8px 7px;
   border: 1px solid var(--cw-header-border);
   border-top: 0;
   background: var(--cw-header);
+}
+
+.cw-banner.is-dismissed {
+  display: none;
+}
+
+.cw-banner-open {
+  display: block;
+  width: 100%;
+  padding: 4px 8px 7px;
+  border: 0;
+  background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-.cw-banner:focus-visible {
+.cw-banner-open:focus-visible,
+.cw-banner-x:focus-visible {
   outline: 2px solid var(--cw-accent);
   outline-offset: -2px;
 }
@@ -195,6 +205,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  /* room for the dismiss button, which sits on top */
+  padding-right: 23px;
   color: rgb(255 255 255 / 0.55);
   font-size: 12px;
 }
@@ -214,10 +226,24 @@
 }
 
 .cw-banner-x {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  display: grid;
+  padding: 5px 6px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cw-banner-x-ico {
   width: 15px;
   height: 15px;
-  margin-left: 4px;
   opacity: 0.6;
+}
+
+.cw-banner-x:hover .cw-banner-x-ico {
+  opacity: 1;
 }
 
 .cw-poll-title {
@@ -260,14 +286,13 @@
   line-height: 1.3;
 }
 
-/* without anchor positioning it stays centred on the viewport, the popover default */
-@supports (top: anchor(center)) {
+/* Centred on the window, shifted when needed to stay on screen and below the 56px site header.
+   Without anchor positioning it stays centred on the viewport, the popover default */
+@supports (place-self: anchor-center) {
   .cw-pd {
-    inset: auto;
-    top: anchor(center);
-    left: anchor(center);
+    inset: 64px 8px 8px;
+    place-self: anchor-center;
     margin: 0;
-    translate: -50% -50%;
   }
 }
 
@@ -579,6 +604,13 @@
 .cw-snip .cw-msgs {
   position: static;
   padding: 2px 0 6px;
+}
+
+/* A dismissed poll leaves its space under the chat, so the page never shifts */
+.cw-snip .cw-banner.is-dismissed {
+  display: block;
+  visibility: hidden;
+  order: 1;
 }
 
 /* A snippet whose messages change keeps one height, so the page never shifts.
