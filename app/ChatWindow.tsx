@@ -4,9 +4,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import {
+  BADGE_CYCLE,
   COLOR_CYCLE,
-  COLOR_CYCLE_START,
   COLOR_LIVE,
+  CYCLE_START,
   EMOTE_EXT,
   TWITCH,
   TWITCH_LIVE,
@@ -343,7 +344,7 @@ function useLiveFeed(
       return;
     }
     let next = 0;
-    let colorIndex = COLOR_CYCLE_START;
+    let cycled = CYCLE_START;
     const startedAt = Date.now();
     const timer = setInterval(() => {
       if (document.hidden) {
@@ -355,8 +356,12 @@ function useLiveFeed(
         ...base,
         time: `2:${minute}`,
         id: initial.length + next,
-        color: base.user === CYCLING_USER ? COLOR_CYCLE[colorIndex++ % COLOR_CYCLE.length] : base.color,
       };
+      if (base.user === CYCLING_USER) {
+        message.color = COLOR_CYCLE[cycled % COLOR_CYCLE.length];
+        message.badges = [BADGE_CYCLE[cycled % BADGE_CYCLE.length]];
+        cycled++;
+      }
       next++;
       setMessages((list) => [...list, message].slice(-max));
     }, every);

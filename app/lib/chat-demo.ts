@@ -33,12 +33,12 @@ export const TWITCH = {
   potat: { time: "2:30", user: "PotatBotat", color: "#c8a165", text: "Pong! Uptime 41d 3h · 1,204 channels · 38ms" },
   follow: { time: "2:30", user: "maria_fernanda_albuquerque_santos", color: "#e9198b", kind: "follow" },
   rigged: { time: "2:31", badges: ["vip", "sub"], user: "xX_LongUsernameEnergy_Xx", color: "#d18bff", text: "the poll is rigged and everyone knows it {FeelsDankMan} {FeelsDankMan}" },
-  voted: { time: "2:31", badges: ["prime"], user: "leafyzito", color: "#1E90FF", text: "voted yes already {FeelsGoodMan}" },
+  voted: { time: "2:31", badges: ["banana"], user: "leafyzito", color: "#1E90FF", text: "voted yes already {FeelsGoodMan}" },
   blocked: { time: "2:31", user: "", kind: "blocked" },
   supi: { time: "2:32", user: "Supibot", color: "#5f9ea0", text: "@leafyzito, your last line in #forsen was 3h, 12m ago." },
   fossa: { time: "2:32", badges: ["mod", "partner"], user: "Fossabot", color: "#00ad03", text: "@nymn_enjoyer_from_portugal no links in chat please" },
   mention: { time: "2:32", badges: ["sub"], user: "nymn_enjoyer_from_portugal", color: "#ffb347", text: "@leafyzito are you watching the youtube one too? {monkaS}", highlight: true },
-  both: { time: "2:32", badges: ["prime"], user: "leafyzito", color: "#DAA520", text: "yeah, both in one tab {peepoHappy} {forsenPls}" },
+  both: { time: "2:32", badges: ["cake"], user: "leafyzito", color: "#DAA520", text: "yeah, both in one tab {peepoHappy} {forsenPls}" },
 } satisfies Record<string, ChatMessage>;
 
 export const YOUTUBE: ChatMessage[] = [
@@ -83,15 +83,18 @@ export const YOUTUBE_LIVE: Omit<ChatMessage, "time">[] = [
 // Random mode over Leafyrino's default colors (chatColorCycleColors in
 // src/singletons/Settings.hpp, hex from util/Twitch.cpp), fixed here so every visit
 // looks the same. In order the default list is sorted by hue, so neighbours look alike.
-// The static leafyzito messages above use the first three, so live ones start at 3.
 export const COLOR_CYCLE = [
   "#FF0000", "#1E90FF", "#DAA520", "#8A2BE2", "#00FF7F", "#FF69B4", "#FF4500", "#5F9EA0",
 ];
-export const COLOR_CYCLE_START = 3;
+// Global Twitch badges, cycled along with the color. A different count than the colors,
+// so the pairs keep changing.
+export const BADGE_CYCLE = ["prime", "banana", "cake", "heart", "dino"];
+// The static leafyzito messages above use the first three of each, so live ones start at 3.
+export const CYCLE_START = 3;
 
 export const COLOR_LIVE: Omit<ChatMessage, "time">[] = [
-  { badges: ["prime"], user: "leafyzito", text: "ok one more" },
-  { user: "chatter_from_ohio", color: "#9acd32", text: "your name keeps changing color lol" },
-  { badges: ["prime"], user: "leafyzito", text: "yep, every message" },
-  { badges: ["prime"], user: "leafyzito", text: "random order, too {peepoHappy}" },
+  { user: "leafyzito", text: "ok one more" },
+  { user: "chatter_from_ohio", color: "#9acd32", text: "your color and badge keep changing lol" },
+  { user: "leafyzito", text: "yep, every message" },
+  { user: "leafyzito", text: "random order, too {peepoHappy}" },
 ];

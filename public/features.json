@@ -1,5 +1,17 @@
 {
     "features": [{
+            "icon": "rainbow",
+            "text": {
+                "en": "Change your chat color and badge after every message",
+                "pt": "Mude sua cor e sua badge no chat a cada mensagem"
+            },
+            "tooltip": {
+                "en": "Settings > Leafyrino > Chat color and Chat badge. Pick which ones to go through, in order or at random.",
+                "pt": "Settings > Leafyrino > Chat color e Chat badge. Escolha quais vão ser usadas, em ordem ou aleatoriamente."
+            },
+            "date": "2026-12-18"
+        },
+        {
             "icon": "filter",
             "text": {
                 "en": "Apply search filters easily from a sidebar",
@@ -10,18 +22,6 @@
                 "pt": "Abra a busca (Ctrl+F) e clique em Filters para escolher tipos de mensagem, insígnias, usuários e mais."
             },
             "date": "2026-11-15"
-        },
-        {
-            "icon": "rainbow",
-            "text": {
-                "en": "Change your chat color after every message",
-                "pt": "Mude sua cor no chat a cada mensagem"
-            },
-            "tooltip": {
-                "en": "Settings > Leafyrino > Chat color. Pick which colors to go through, in order or at random.",
-                "pt": "Settings > Leafyrino > Chat color. Escolha as cores que vão ser usadas, em ordem ou aleatórias."
-            },
-            "date": "2026-11-13"
         },
         {
             "icon": "update",
